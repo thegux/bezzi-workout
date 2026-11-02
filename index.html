@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0b0a">
+<title>bezzi Fase 5</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: single-screen workout app. Dark only (deliberate). Sticky day rail, one day visible (hash-routed, auto-picked by weekday), fixed rest-timer dock at the bottom. */
+:root{
+  --bg:#0a0b0a; --surface:#141614; --surface2:#1b1e1b; --fg:#eef2ea; --muted:#8a9385; --line:#262a26;
+  --acid:#8dff2a; --acid-dim:#5fb81a; --acid-ink:#0a0b0a; --danger:#ff4d3d; --warn:#ffb020;
+  --display:"Anton",Impact,"Arial Narrow",sans-serif; --body:"Barlow","Helvetica Neue",Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.45;
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,255,255,.012) 3px 4px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 150px}
+
+header.hero{padding-block:28px 14px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
+.brand{font-family:var(--display);font-size:clamp(56px,13vw,112px);line-height:.85;text-transform:uppercase;letter-spacing:.01em;margin:0;
+  color:var(--acid)}
+.brand small{display:block;font-size:.32em;color:var(--fg);letter-spacing:.14em;margin-bottom:6px}
+.today{text-align:right;min-width:0}
+.today .lbl{font-family:var(--display);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.today .val{font-family:var(--display);font-size:26px;text-transform:uppercase;line-height:1.1}
+.today .val em{font-style:normal;color:var(--acid)}
+.stripe{height:6px;background:repeating-linear-gradient(135deg,var(--acid) 0 14px,transparent 14px 28px);opacity:.9;margin-bottom:4px}
+
+nav.rail{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none;border-bottom:1px solid var(--line)}
+nav.rail::-webkit-scrollbar{display:none}
+nav.rail a{flex:0 0 auto;text-decoration:none;color:var(--fg);font-family:var(--display);font-size:18px;letter-spacing:.06em;text-transform:uppercase;padding:8px 14px;border:1px solid var(--line);background:var(--surface);clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+nav.rail a small{display:block;font-family:var(--body);font-weight:500;font-size:11px;letter-spacing:0;text-transform:none;color:var(--muted)}
+nav.rail a.on{background:var(--acid);border-color:var(--acid);color:var(--acid-ink)}
+nav.rail a.on small{color:var(--acid-ink);opacity:.8}
+nav.rail a.today-mark{box-shadow:inset 0 -3px 0 var(--acid)}
+nav.rail a:focus-visible{outline:2px solid var(--acid);outline-offset:2px}
+
+section.view{padding-block:22px 0}
+.dayhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px}
+h2{font-family:var(--display);font-size:clamp(36px,8vw,60px);line-height:.95;margin:0;text-transform:uppercase}
+h2 span{color:var(--acid)}
+.focus{color:var(--muted);margin:6px 0 14px;font-weight:500}
+.session{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pill{font-family:var(--display);font-size:14px;letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--line);background:var(--surface);color:var(--muted)}
+.pill b{color:var(--acid);font-weight:400}
+button{font:inherit;cursor:pointer}
+button.ghost{font-family:var(--display);font-size:14px;letter-spacing:.1em;text-transform:uppercase;background:none;border:1px solid var(--line);color:var(--muted);padding:6px 12px}
+button.ghost:hover{border-color:var(--acid);color:var(--acid)}
+button:focus-visible{outline:2px solid var(--acid);outline-offset:2px}
+
+.exlist{display:flex;flex-direction:column;gap:8px}
+.ex{display:grid;grid-template-columns:34px 1fr auto;gap:10px 12px;align-items:center;background:var(--surface);border:1px solid var(--line);padding:12px 12px 12px 10px;border-left:4px solid var(--line)}
+.ex.done{border-left-color:var(--acid);opacity:.55}
+.ex.done .name{text-decoration:line-through}
+.ex input[type=checkbox]{width:22px;height:22px;accent-color:var(--acid);margin:0;cursor:pointer}
+.ex .name{font-weight:700;font-size:17px;line-height:1.2;min-width:0}
+.ex .name small{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
+.ex .spec{grid-column:2;display:flex;flex-wrap:wrap;gap:6px 14px;font-variant-numeric:tabular-nums;font-size:14px;color:var(--muted)}
+.ex .spec b{color:var(--fg);font-weight:600}
+.ex .load{grid-column:3;grid-row:1 / span 2;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.ex .load input{width:84px;background:var(--surface2);border:1px solid var(--line);color:var(--acid);font-family:var(--display);font-size:22px;text-align:right;padding:4px 8px;font-variant-numeric:tabular-nums}
+.ex .load input:focus{outline:2px solid var(--acid);border-color:var(--acid)}
+.ex .load label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+button.rest{font-family:var(--display);font-size:15px;letter-spacing:.08em;text-transform:uppercase;background:var(--surface2);border:1px solid var(--acid-dim);color:var(--acid);padding:4px 10px}
+button.rest:hover{background:var(--acid);color:var(--acid-ink)}
+@media (max-width:520px){.ex{grid-template-columns:30px 1fr}.ex .load{grid-column:1 / span 2;grid-row:auto;flex-direction:row;justify-content:space-between;align-items:center}.ex .load label{order:-1}}
+
+.note{display:flex;gap:10px;padding:12px 14px;margin-top:12px;font-size:15px;background:var(--surface);border:1px solid var(--line)}
+.note b{font-family:var(--display);font-weight:400;letter-spacing:.1em;text-transform:uppercase;font-size:13px;flex:0 0 auto;padding-top:2px}
+.note.ok b{color:var(--acid)} .note.ok{border-left:4px solid var(--acid)}
+.note.warn b{color:var(--warn)} .note.warn{border-left:4px solid var(--warn)}
+.note.danger b{color:var(--danger)} .note.danger{border-left:4px solid var(--danger)}
+
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;margin-top:8px}
+.rule{background:var(--surface);border:1px solid var(--line);padding:14px 16px;min-width:0}
+.rule.hot{border-color:var(--danger)}
+.rule h3{margin:0 0 8px}
+h3{font-family:var(--display);font-weight:400;font-size:20px;letter-spacing:.08em;text-transform:uppercase;margin:26px 0 8px;color:var(--acid)}
+.rule.hot h3{color:var(--danger)}
+.rule ul{margin:0;padding-left:18px} .rule li{margin-bottom:6px}
+.prose{max-width:66ch} .prose p{margin:0 0 12px}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);background:var(--surface);margin-top:10px}
+table{border-collapse:collapse;width:100%;min-width:600px}
+th{font-family:var(--display);font-weight:400;letter-spacing:.1em;text-transform:uppercase;font-size:12px;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top} tr:last-child td{border-bottom:0}
+td.k{font-weight:700;color:var(--acid)}
+.hist{margin-top:18px}
+.hist table{min-width:0}
+.hist td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+footer{margin-top:36px;color:var(--muted);font-size:14px;max-width:66ch;font-style:italic}
+
+/* timer dock */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(10,11,10,.96);border-top:2px solid var(--acid);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px calc(10px + env(safe-area-inset-bottom,0px))}
+.dock .in{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.clock{font-family:var(--display);font-size:52px;line-height:1;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:var(--acid);min-width:150px}
+.clock.alarm{color:var(--danger);animation:blink .5s steps(2) 6}
+@keyframes blink{to{opacity:.3}}
+.dock .lbl{font-family:var(--display);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.presets{display:flex;gap:6px;flex-wrap:wrap}
+.presets button,.dock .ctl button{font-family:var(--display);font-size:15px;letter-spacing:.08em;text-transform:uppercase;background:var(--surface2);border:1px solid var(--line);color:var(--fg);padding:8px 12px}
+.presets button:hover{border-color:var(--acid);color:var(--acid)}
+.dock .ctl{display:flex;gap:6px;margin-left:auto}
+.dock .ctl .go{background:var(--acid);color:var(--acid-ink);border-color:var(--acid)}
+.bar{position:absolute;left:0;top:-2px;height:2px;background:var(--fg);width:0%}
+@media (prefers-reduced-motion:reduce){.clock.alarm{animation:none}}
+</style>
+
+
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <h1 class="brand"><small>fase 5 · acumulação</small>bezzi<br>Workout</h1>
+  <div class="today"><div class="lbl">Hoje</div><div class="val" id="todayLbl">—</div></div>
+</header>
+<div class="stripe"></div>
+
+<nav class="rail" id="rail">
+  <a href="#dia-1" data-dow="1">Seg<small>Peito · Tríceps</small></a>
+  <a href="#dia-2" data-dow="2">Ter<small>Costas largura</small></a>
+  <a href="#dia-3" data-dow="3">Qua<small>Pernas A</small></a>
+  <a href="#dia-4" data-dow="4">Qui<small>Ombros</small></a>
+  <a href="#dia-5" data-dow="5">Sex<small>Pernas B</small></a>
+  <a href="#dia-6" data-dow="6">Sáb<small>Costas espessura</small></a>
+  <a href="#cardio" data-dow="0">Dom<small>Cardio · descanso</small></a>
+  <a href="#intro">Bloco<small>visão geral</small></a>
+  <a href="#regras">Regras<small>hérnia · voz</small></a>
+</nav>
+
+<section class="view" id="intro" hidden>
+  <h2>O <span>bloco</span></h2>
+  <p class="focus">Fase 4 foi intensificação. Fase 5 é volume com exercícios novos. 8 semanas.</p>
+  <div class="prose">
+    <p>Semana 1 é adaptação (RIR 3 em tudo, ~85% das cargas, sem técnica de intensidade). Semanas 2–7 são o trabalho, com volume subindo devagar. Semana 8 é deload obrigatório.</p>
+    <p>Pelo shape atual, tronco e ombros já estão à frente de pernas e braços. Este bloco tem dois dias de perna (quad / posterior) e braço espalhado em três dias, com peito reduzido para 1,5× por semana. Deltoide lateral continua 3× por semana, costas continua dividido em largura e espessura. Shrugs continuam fora.</p>
+    <p>O app reconhece o dia da semana e abre o treino certo. Marque os exercícios, anote a carga (ela fica salva para a próxima semana), e use o timer de descanso embaixo. Tudo fica só no seu navegador.</p>
+  </div>
+  <div class="note ok"><b>Ideia</b><span>A Fase 4 te deixou mais forte. A Fase 5 usa essa força para encher o que ficou para trás, perna e braço, enquanto o V só mantém.</span></div>
+  <div class="note danger"><b>Hérnia</b><span>Zero Valsalva em qualquer lift. Expira no esforço, core ligado e suave. Se uma carga só sobe prendendo o ar, ela é alta demais. Pressão ou abaulamento no umbigo: para na hora.</span></div>
+</section>
+
+<section class="view" id="dia-1" hidden data-day="d1" data-title="Peito + Tríceps">
+  <div class="dayhead"><div><h2>Dia 1 · <span>Peito + Tríceps</span></h2><p class="focus">+ frequência leve de deltoide lateral</p></div>
+  <div class="session"><span class="pill">Feitos <b class="cnt">0/0</b></span><span class="pill">Sessão <b class="elapsed">00:00</b></span><button class="ghost finish">Fechar sessão</button></div></div>
+  <div class="exlist"></div>
+  <div class="note ok"><b>Por quê</b><span>Inclinado com halteres volta a liderar: agora o alongamento importa mais que a carga. Chest press entra no lugar do mergulho com peso, único movimento do Phase 4 exigindo bracing forte.</span></div>
+  <div class="note warn"><b>Técnica</b><span>Peck deck com parciais: quando as reps completas acabarem, continue só a metade alongada até não conseguir. Ombros para baixo, pescoço solto.</span></div>
+  <div class="hist"></div>
+</section>
+
+<section class="view" id="dia-2" hidden data-day="d2" data-title="Costas largura + Bíceps">
+  <div class="dayhead"><div><h2>Dia 2 · <span>Costas largura + Bíceps</span></h2><p class="focus">Só puxadas verticais e isolamento de dorsal. Dia de V.</p></div>
+  <div class="session"><span class="pill">Feitos <b class="cnt">0/0</b></span><span class="pill">Sessão <b class="elapsed">00:00</b></span><button class="ghost finish">Fechar sessão</button></div></div>
+  <div class="exlist"></div>
+  <div class="note danger"><b>Hérnia</b><span>Barra fixa com anilha pendurada no cinto comprime a parede abdominal. Use puxada pesada na máquina ou colete de carga.</span></div>
+  <div class="hist"></div>
+</section>
+
+<section class="view" id="dia-3" hidden data-day="d3" data-title="Pernas A + Core">
+  <div class="dayhead"><div><h2>Dia 3 · <span>Pernas A (quad) + Core</span></h2><p class="focus">Hack lidera. Unilateral entra para tirar diferença entre as pernas.</p></div>
+  <div class="session"><span class="pill">Feitos <b class="cnt">0/0</b></span><span class="pill">Sessão <b class="elapsed">00:00</b></span><button class="ghost finish">Fechar sessão</button></div></div>
+  <div class="exlist"></div>
+  <div class="note danger"><b>Hérnia</b><span>Leg press: pare a descida antes de o quadril enrolar e a lombar sair do encosto. Expira na subida, nunca prende o ar embaixo.</span></div>
+  <div class="hist"></div>
+</section>
+
+<section class="view" id="dia-4" hidden data-day="d4" data-title="Ombros">
+  <div class="dayhead"><div><h2>Dia 4 · <span>Ombros</span></h2><p class="focus">Lateral primeiro, press depois. Ainda o centro do programa.</p></div>
+  <div class="session"><span class="pill">Feitos <b class="cnt">0/0</b></span><span class="pill">Sessão <b class="elapsed">00:00</b></span><button class="ghost finish">Fechar sessão</button></div></div>
+  <div class="exlist"></div>
+  <div class="note ok"><b>Por quê</b><span>Lateral-first foi a melhor mudança da Fase 4 e fica. Shrugs continuam fora: trapézio alto encolhe o V e carrega o pescoço que você protege como cantor.</span></div>
+  <div class="note warn"><b>Myo-reps</b><span>Leva até parar, 15s, 3–5 reps, 15s, repete até não fechar 3 limpas. Halteres leves, ombros para baixo.</span></div>
+  <div class="hist"></div>
+</section>
+
+<section class="view" id="dia-5" hidden data-day="d5" data-title="Pernas B + Bíceps">
+  <div class="dayhead"><div><h2>Dia 5 · <span>Pernas B (posterior) + Bíceps</span></h2><p class="focus">Dia novo. Substitui o antigo "Braços + Peito superior".</p></div>
+  <div class="session"><span class="pill">Feitos <b class="cnt">0/0</b></span><span class="pill">Sessão <b class="elapsed">00:00</b></span><button class="ghost finish">Fechar sessão</button></div></div>
+  <div class="exlist"></div>
+  <div class="note danger"><b>Hérnia</b><span>Romeno com halteres, nunca barra. Lombar neutra, desce só até onde o quadril para de ir para trás, expira subindo. Qualquer puxada perto do umbigo encerra o exercício no dia.</span></div>
+  <div class="hist"></div>
+</section>
+
+<section class="view" id="dia-6" hidden data-day="d6" data-title="Costas espessura">
+  <div class="dayhead"><div><h2>Dia 6 · <span>Costas espessura + Posterior de ombro</span></h2><p class="focus">Toda remada com apoio de peito. O tronco nunca sustenta a carga sozinho.</p></div>
+  <div class="session"><span class="pill">Feitos <b class="cnt">0/0</b></span><span class="pill">Sessão <b class="elapsed">00:00</b></span><button class="ghost finish">Fechar sessão</button></div></div>
+  <div class="exlist"></div>
+  <div class="note ok"><b>Por quê</b><span>Largura no Dia 2, espessura aqui: lats duas vezes por semana, de dois ângulos. Zero remada curvada livre.</span></div>
+  <div class="hist"></div>
+</section>
+
+<section class="view" id="cardio" hidden>
+  <h2>Domingo · <span>Cardio ou descanso</span></h2>
+  <p class="focus">Com 6 dias de musculação, o cardio HIIT entra no domingo ou vira caminhada leve. Escolha pela recuperação.</p>
+  <div class="rules">
+    <div class="rule"><h3>Opção A · Bike HIIT</h3><ul><li>30s sprint total, resistência 10–12, RPM 100+</li><li>90s pedalada leve</li><li>8–10 rounds, 20 min</li></ul></div>
+    <div class="rule"><h3>Opção B · Remo</h3><ul><li>500m forte, esforço máximo</li><li>1 min de descanso completo</li><li>6–8 rounds, ~25 min</li></ul></div>
+    <div class="rule"><h3>Opção C · Descanso</h3><ul><li>Nada de treino, nada de cardio.</li><li>Caminhada leve de 20 min se bater inquietação.</li><li>Recuperação é quando cresce.</li></ul></div>
+  </div>
+  <div class="note ok"><b>Fecha</b><span>10 min de alongamento: quad, posterior, peito, dorsal, ombro.</span></div>
+</section>
+
+<section class="view" id="regras" hidden>
+  <h2><span>Regras</span></h2>
+  <p class="focus">Hérnia, voz, tempo, progressão, nutrição.</p>
+  <div class="rules">
+    <div class="rule hot"><h3>Hérnia umbilical</h3><ul>
+      <li>Nunca segure o ar e force (Valsalva). Expira no esforço.</li>
+      <li>Core sempre ligado e suave, nunca contraído ao máximo.</li>
+      <li>Sem carga axial livre pesada: zero terra, agachamento livre pesado, remada curvada livre, mergulho com cinto, barra fixa com anilha.</li>
+      <li>Core só anti-extensão e anti-rotação. Nada de abdominal com carga, sit-up ou elevação de pernas pendurado.</li>
+      <li>Pressão ou abaulamento perto do umbigo: para na hora, encerra o exercício no dia, reduz a carga na próxima.</li>
+      <li>Se só sobe com apneia, é carga demais. Vale dobrado no leg press e no romeno.</li>
+    </ul></div>
+    <div class="rule"><h3>Singer-safe</h3><ul>
+      <li>Sem shrug / trapézio pesado.</li>
+      <li>Sem rep moída que trava mandíbula ou pescoço. Garganta solta o tempo todo.</li>
+      <li>Dia de show ou gravação: perna ou braço, não ombro nem costas.</li>
+    </ul></div>
+    <div class="rule"><h3>Tempo e RIR</h3><ul>
+      <li>3-1-1 = 3s descendo, 1s pausa, 1s subindo.</li>
+      <li>Nunca acelere a excêntrica.</li>
+      <li>RIR = reps na reserva. 0 é falha técnica, não forma quebrada.</li>
+    </ul></div>
+    <div class="rule"><h3>Progressão</h3><ul>
+      <li>Sem 2–4: sobe carga quando fechar o topo da faixa em todas as séries.</li>
+      <li>Sem 5–7: +1 série nos isoladores (RIR 0–1), não nos compostos.</li>
+      <li>Sem 8: deload. Metade das séries, ~80% das cargas.</li>
+      <li>Compostos: persegue carga. Isoladores e lateral: persegue reps e qualidade.</li>
+    </ul></div>
+    <div class="rule"><h3>Nutrição</h3><ul>
+      <li>Lean bulk: ~4.000 kcal, 200g+ proteína. Não corte carbo nos dias 3 e 5.</li>
+      <li>Pesagem toda segunda em jejum. Alvo +0,2 a +0,4 kg/semana.</li>
+      <li>Cintura andando mais rápido que ombro e perna: tira 150 kcal antes de qualquer outra coisa.</li>
+    </ul></div>
+  </div>
+  <h3>O que mudou vs. Fase 4</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th>Área</th><th>Mudança</th><th>Por quê</th></tr></thead>
+    <tbody>
+      <tr><td class="k">Estrutura</td><td>"Braços + Peito superior" vira "Pernas B + Bíceps"</td><td>Pernas e braços atrás do tronco</td></tr>
+      <tr><td class="k">Reps</td><td>Compostos 8–12, isoladores 12–20</td><td>Intensificação → acumulação</td></tr>
+      <tr><td class="k">Pernas</td><td>Dois dias, unilateral entra</td><td>Dobrar frequência no que ficou atrás</td></tr>
+      <tr><td class="k">Braços</td><td>Bíceps e tríceps em 3 dias cada</td><td>Mais frequência, menos séries por sessão</td></tr>
+      <tr><td class="k">Peito</td><td>Mergulho com peso e barra pesada saem</td><td>Menos bracing, mais alongamento</td></tr>
+      <tr><td class="k">Hérnia</td><td>Mergulho com cinto e pull-up com anilha removidos</td><td>Únicos pontos do Phase 4 carregando a parede abdominal</td></tr>
+      <tr><td class="k">Deload</td><td>Semana 8 (era semana 1)</td><td>Você entra fresco do deload da Fase 4</td></tr>
+    </tbody></table></div>
+  <h3>Dados</h3>
+  <p class="prose">Tudo (checks, cargas, histórico de sessões) fica salvo só neste navegador. <button class="ghost" id="wipe" type="button">Apagar tudo</button></p>
+</section>
+
+<footer>A Fase 4 te deixou mais forte na largura. A Fase 5 não discute o V: ele está lá. O trabalho agora é embaixo e nos braços, para o conjunto fechar.</footer>
+</div>
+
+<div class="dock" id="dock">
+  <div class="bar" id="bar"></div>
+  <div class="in">
+    <div><div class="lbl">Descanso</div><div class="clock" id="clock">01:30</div></div>
+    <div class="presets" id="presets">
+      <button type="button" data-s="45">45s</button><button type="button" data-s="60">60s</button><button type="button" data-s="75">75s</button><button type="button" data-s="90">90s</button><button type="button" data-s="120">2 min</button>
+    </div>
+    <div class="ctl"><button type="button" class="go" id="startBtn">Iniciar</button><button type="button" id="resetBtn">Zerar</button></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* ---------- program data ---------- */
+  var P={
+    d1:[["Supino inclinado halteres","4 × 8–10","3-1-1",120,"1–2"],["Chest press máquina (plano)","3 × 10–12","3-0-1",90,"1"],["Crossover baixo → alto","3 × 12–15","2-1-2",60,"0–1"],["Peck deck","3 × 12–15","2-1-2",60,"0","parciais alongadas na última"],["Tríceps corda overhead (cabo)","4 × 10–12","3-0-1",60,"1"],["Pushdown barra reta","3 × 12–15","2-0-1",45,"0–1"],["Elevação lateral cabo","2 × 20–25","2-0-1",45,"1","leve, frequência"]],
+    d2:[["Puxada aberta pronada","4 × 8–10","3-1-1",120,"1–2","ou barra fixa assistida"],["Puxada unilateral cabo (neutra)","3 × 10–12 cada","3-1-1",75,"1"],["Pullover máquina ou corda","4 × 12–15","2-1-2",60,"0–1"],["Lat pull-in unilateral","3 × 12–15 cada","2-1-2",60,"0","cabo alto, braço quase reto"],["Rosca inclinada halteres","4 × 10–12","3-0-1",60,"1"],["Rosca Scott unilateral","3 × 10–12 cada","3-0-1",60,"0–1"],["Dead bug","3 × 10 cada","controlado",45,"—","expira lento"]],
+    d3:[["Hack squat","4 × 10–12","3-1-1",120,"1–2","pausa de 1s embaixo"],["Leg press unilateral (pé médio)","3 × 12–15 cada","2-1-1",90,"1"],["Cadeira extensora","4 × 12–15","2-1-2",60,"0","parciais alongadas na última"],["Afundo no Smith ou búlgaro leve","3 × 10–12 cada","2-0-1",75,"1"],["Panturrilha em pé","4 × 10–12","2-1-2",60,"0–1"],["Panturrilha sentado","3 × 15–20","2-1-2",45,"0"],["Pallof press meio-ajoelhado","3 × 10 cada","2-1-2",45,"—"],["Prancha lateral com alcance","3 × 30–45s cada","hold",45,"—"]],
+    d4:[["Elevação lateral cabo unilateral","4 × 12–15 cada","2-1-1",60,"0–1","PRIMEIRO, fresco"],["Desenvolvimento máquina ou halteres","4 × 8–10","3-0-1",120,"1–2","sentado, com encosto"],["Elevação lateral halteres + myo-reps","3 × 10–12","2-0-1",75,"0"],["Elevação lateral máquina","3 × 12–15","2-1-2",60,"0–1"],["Peck deck inverso","4 × 15–20","2-1-2",45,"0–1"],["Face pull","3 × 15–20","2-1-1",45,"1"],["Tríceps overhead halter unilateral","3 × 12–15 cada","3-0-1",45,"1","leve, frequência de braço"]],
+    d5:[["Mesa flexora (deitado)","4 × 10–12","3-1-1",90,"1"],["Stiff romeno halteres","3 × 10–12","3-1-1",120,"2","leve/moderado, RIR 2 fixo"],["Pull-through no cabo","3 × 12–15","2-1-2",60,"1"],["Cadeira flexora sentada","3 × 12–15","2-1-2",60,"0","parciais na última"],["Cadeira abdutora","3 × 15–20","2-1-2",45,"0–1"],["Rosca martelo corda (cabo)","3 × 10–12","3-0-1",60,"1"],["Rosca bayesian cabo","3 × 12–15 cada","3-0-1",45,"0–1"],["Elevação lateral halteres","3 × 15–20","2-0-1",45,"1","moderada, frequência"]],
+    d6:[["Remada apoiada no peito","4 × 8–10","3-0-1",120,"1–2","máquina ou T-bar com apoio"],["Remada unilateral halter","3 × 10–12 cada","3-0-1",75,"1","peito apoiado no banco"],["Remada baixa cabo (neutra, fechada)","3 × 12–15","2-1-2",60,"0–1"],["Pullover corda no cabo","3 × 12–15","2-1-2",60,"0–1"],["Crucifixo inverso inclinado (prono)","4 × 15–20","2-1-2",45,"0–1"],["Face pull","3 × 20","2-1-1",45,"1"],["Prancha com toque no ombro","3 × 10 cada","controlado",45,"—"],["Anti-rotação cabo meio-ajoelhado","3 × 20–30s cada","hold",45,"—"]]
+  };
+  var DOW=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"], DAYNAME={1:"dia-1",2:"dia-2",3:"dia-3",4:"dia-4",5:"dia-5",6:"dia-6",0:"cardio"};
+
+  /* ---------- storage ---------- */
+  function get(k,d){try{var v=localStorage.getItem("mw5:"+k);return v?JSON.parse(v):d}catch(e){return d}}
+  function set(k,v){try{localStorage.setItem("mw5:"+k,JSON.stringify(v))}catch(e){}}
+  function todayKey(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+  function fmt(s){s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+
+  /* ---------- build day views ---------- */
+  var views=[].slice.call(document.querySelectorAll("section.view"));
+  views.forEach(function(v){
+    var day=v.getAttribute("data-day"); if(!day)return;
+    var list=v.querySelector(".exlist"), ex=P[day];
+    var loads=get("loads:"+day,{});
+    var sess=get("sess:"+day,{date:null,done:{},start:null});
+    if(sess.date!==todayKey()){sess={date:todayKey(),done:{},start:null}}  // new day → fresh checklist, loads persist
+    function saveSess(){set("sess:"+day,sess)}
+    ex.forEach(function(e,i){
+      var row=document.createElement("div"); row.className="ex"+(sess.done[i]?" done":"");
+      row.innerHTML='<input type="checkbox" id="'+day+'-c'+i+'" aria-label="feito">'+
+        '<div class="name">'+e[0]+(e[5]?'<small>'+e[5]+'</small>':'')+'</div>'+
+        '<div class="spec"><span><b>'+e[1]+'</b></span><span>tempo <b>'+e[2]+'</b></span><span>RIR <b>'+e[4]+'</b></span><button type="button" class="rest" data-s="'+e[3]+'">⏱ '+(e[3]>=120?Math.round(e[3]/60)+' min':e[3]+'s')+'</button></div>'+
+        '<div class="load"><label for="'+day+'-l'+i+'">kg</label><input id="'+day+'-l'+i+'" type="number" inputmode="decimal" step="0.5" placeholder="—"></div>';
+      list.appendChild(row);
+      var cb=row.querySelector("input[type=checkbox]"), ld=row.querySelector("input[type=number]");
+      cb.checked=!!sess.done[i]; ld.value=loads[i]!=null?loads[i]:"";
+      cb.addEventListener("change",function(){sess.done[i]=cb.checked; if(!sess.start)sess.start=Date.now(); row.classList.toggle("done",cb.checked); saveSess(); count()});
+      ld.addEventListener("change",function(){loads[i]=ld.value===""?null:parseFloat(ld.value); set("loads:"+day,loads)});
+      row.querySelector(".rest").addEventListener("click",function(){startTimer(e[3])});
+    });
+    var cnt=v.querySelector(".cnt"), el=v.querySelector(".elapsed");
+    function count(){var n=Object.keys(sess.done).filter(function(k){return sess.done[k]}).length; cnt.textContent=n+"/"+ex.length}
+    count();
+    setInterval(function(){ if(sess.start&&!v.hidden) el.textContent=fmt((Date.now()-sess.start)/1000) },1000);
+    v.querySelector(".finish").addEventListener("click",function(){
+      var n=Object.keys(sess.done).filter(function(k){return sess.done[k]}).length;
+      var h=get("hist:"+day,[]);
+      h.unshift({date:todayKey(),done:n,total:ex.length,min:sess.start?Math.round((Date.now()-sess.start)/60000):0,top:ex.map(function(_,i){return loads[i]}).filter(function(x){return x!=null}).length});
+      set("hist:"+day,h.slice(0,12));
+      sess={date:todayKey(),done:{},start:null}; saveSess();
+      list.querySelectorAll("input[type=checkbox]").forEach(function(b){b.checked=false;b.closest(".ex").classList.remove("done")});
+      count(); el.textContent="00:00"; renderHist();
+    });
+    function renderHist(){
+      var h=get("hist:"+day,[]), box=v.querySelector(".hist");
+      if(!h.length){box.innerHTML="";return}
+      box.innerHTML='<h3>Sessões anteriores</h3><div class="tablewrap"><table><thead><tr><th>Data</th><th>Exercícios</th><th>Duração</th></tr></thead><tbody>'+
+        h.map(function(r){return '<tr><td class="n">'+r.date+'</td><td class="n">'+r.done+'/'+r.total+'</td><td class="n">'+r.min+' min</td></tr>'}).join("")+'</tbody></table></div>';
+    }
+    renderHist();
+  });
+
+  /* ---------- routing / auto day ---------- */
+  var links=[].slice.call(document.querySelectorAll("nav.rail a"));
+  var dow=new Date().getDay(), autoId=DAYNAME[dow];
+  var auto=document.getElementById(autoId);
+  document.getElementById("todayLbl").innerHTML=DOW[dow]+' · <em>'+(auto&&auto.getAttribute("data-title")||"Cardio / descanso")+'</em>';
+  links.forEach(function(a){ if(a.getAttribute("data-dow")==String(dow)) a.classList.add("today-mark") });
+  function show(){
+    var h=(location.hash||"").slice(1);
+    var el=document.getElementById(h);
+    if(!el||!el.classList.contains("view")){h=autoId}
+    views.forEach(function(v){v.hidden=v.id!==h});
+    links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+h)});
+    var on=document.querySelector("nav.rail a.on"); if(on&&on.scrollIntoView)on.scrollIntoView({block:"nearest",inline:"center"});
+  }
+  window.addEventListener("hashchange",show); show();
+
+  /* ---------- rest timer ---------- */
+  var clock=document.getElementById("clock"), bar=document.getElementById("bar");
+  var total=get("timer:last",90), left=total, endAt=null, tick=null;
+  function draw(){clock.textContent=fmt(left); bar.style.width=(total?100*(1-left/total):0)+"%"}
+  function beep(){
+    try{var AC=window.AudioContext||window.webkitAudioContext; if(!AC)return; var ac=new AC();
+      [0,0.25,0.5].forEach(function(t){var o=ac.createOscillator(),g=ac.createGain();o.type="square";o.frequency.value=880;g.gain.value=.15;o.connect(g);g.connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.18)})}catch(e){}
+    if(navigator.vibrate)try{navigator.vibrate([200,100,200])}catch(e){}
+  }
+  function stop(){if(tick){clearInterval(tick);tick=null} endAt=null; document.getElementById("startBtn").textContent="Iniciar"}
+  function run(){
+    if(endAt){ // pause
+      left=Math.max(0,(endAt-Date.now())/1000); stop(); draw(); return}
+    if(left<=0)left=total;
+    endAt=Date.now()+left*1000; document.getElementById("startBtn").textContent="Pausar"; clock.classList.remove("alarm");
+    tick=setInterval(function(){left=(endAt-Date.now())/1000; if(left<=0){left=0;draw();stop();clock.classList.add("alarm");beep();return} draw()},200);
+  }
+  function startTimer(s){stop(); total=s; left=s; set("timer:last",s); clock.classList.remove("alarm"); draw(); run(); }
+  window.startTimer=startTimer;
+  document.getElementById("startBtn").addEventListener("click",run);
+  document.getElementById("resetBtn").addEventListener("click",function(){stop(); left=total; clock.classList.remove("alarm"); draw()});
+  document.getElementById("presets").addEventListener("click",function(ev){var b=ev.target.closest("button[data-s]"); if(b)startTimer(+b.getAttribute("data-s"))});
+  draw();
+
+  document.getElementById("wipe").addEventListener("click",function(){
+    if(this.dataset.arm!=="1"){this.dataset.arm="1";this.textContent="Confirmar: apagar tudo";return}
+    try{Object.keys(localStorage).filter(function(k){return k.indexOf("mw5:")===0}).forEach(function(k){localStorage.removeItem(k)})}catch(e){}
+    location.reload();
+  });
+})();
+</script>
+
+</body>
+</html>
