@@ -3,236 +3,240 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0a0b0a">
-<title>bezzi Fase 5</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&display=swap">
+<meta name="theme-color" content="#0a0c10">
+<title>bezzi Workout</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&display=swap">
 <style>
-/* Layout: single-screen workout app. Dark only (deliberate). Sticky day rail, one day visible (hash-routed, auto-picked by weekday), fixed rest-timer dock at the bottom. */
+/* Layout: dark, black + blue, lots of air. One workout on screen; "Treino atual" is the heading. Rest timer docked at the bottom. */
 :root{
-  --bg:#0a0b0a; --surface:#141614; --surface2:#1b1e1b; --fg:#eef2ea; --muted:#8a9385; --line:#262a26;
-  --acid:#8dff2a; --acid-dim:#5fb81a; --acid-ink:#0a0b0a; --danger:#ff4d3d; --warn:#ffb020;
-  --display:"Anton",Impact,"Arial Narrow",sans-serif; --body:"Barlow","Helvetica Neue",Arial,sans-serif;
+  --bg:#0a0c10; --surface:#12151c; --surface2:#1a1e27; --fg:#f2f4f8; --muted:#8b93a3; --line:#20242e;
+  --blue:#2f7bff; --blue-ink:#ffffff; --danger:#ff5c5c; --warn:#ffb347;
+  --body:"Archivo","Helvetica Neue",Arial,sans-serif;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.45;
-  background-image:
-    repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,255,255,.012) 3px 4px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.5}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
-.wrap{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 260px}
-
-header.hero{padding-block:28px 14px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
-.brand{font-family:var(--display);font-size:clamp(56px,13vw,112px);line-height:.85;text-transform:uppercase;letter-spacing:.01em;margin:0;
-  color:var(--acid)}
-.brand small{display:block;font-size:.32em;color:var(--fg);letter-spacing:.14em;margin-bottom:6px}
-.today{text-align:right;min-width:0}
-.today .lbl{font-family:var(--display);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-.today .val{font-family:var(--display);font-size:26px;text-transform:uppercase;line-height:1.1}
-.today .val em{font-style:normal;color:var(--acid)}
-.stripe{height:6px;background:repeating-linear-gradient(135deg,var(--acid) 0 14px,transparent 14px 28px);opacity:.9;margin-bottom:4px}
-
-nav.rail{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding-block:10px;scrollbar-width:none;border-bottom:1px solid var(--line)}
-nav.rail::-webkit-scrollbar{display:none}
-nav.rail a{flex:0 0 auto;text-decoration:none;color:var(--fg);font-family:var(--display);font-size:18px;letter-spacing:.06em;text-transform:uppercase;padding:8px 14px;border:1px solid var(--line);background:var(--surface);clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
-nav.rail a small{display:block;font-family:var(--body);font-weight:500;font-size:11px;letter-spacing:0;text-transform:none;color:var(--muted)}
-nav.rail a.on{background:var(--acid);border-color:var(--acid);color:var(--acid-ink)}
-nav.rail a.on small{color:var(--acid-ink);opacity:.8}
-nav.rail a.today-mark{box-shadow:inset 0 -3px 0 var(--acid)}
-nav.rail a:focus-visible{outline:2px solid var(--acid);outline-offset:2px}
-
-section.view{padding-block:22px 0}
-.dayhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px}
-h2{font-family:var(--display);font-size:clamp(36px,8vw,60px);line-height:.95;margin:0;text-transform:uppercase}
-h2 span{color:var(--acid)}
-.focus{color:var(--muted);margin:6px 0 14px;font-weight:500}
-.session{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.pill{font-family:var(--display);font-size:14px;letter-spacing:.1em;text-transform:uppercase;padding:6px 10px;border:1px solid var(--line);background:var(--surface);color:var(--muted)}
-.pill b{color:var(--acid);font-weight:400}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:0 240px}
 button{font:inherit;cursor:pointer}
-button.ghost{font-family:var(--display);font-size:14px;letter-spacing:.1em;text-transform:uppercase;background:none;border:1px solid var(--line);color:var(--muted);padding:6px 12px}
-button.ghost:hover{border-color:var(--acid);color:var(--acid)}
-button:focus-visible{outline:2px solid var(--acid);outline-offset:2px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 
-.exlist{display:flex;flex-direction:column;gap:8px}
-.ex{display:grid;grid-template-columns:34px 1fr auto;gap:10px 12px;align-items:center;background:var(--surface);border:1px solid var(--line);padding:12px 12px 12px 10px;border-left:4px solid var(--line)}
-.ex.done{border-left-color:var(--acid);opacity:.55}
+header.hero{padding-block:28px 10px}
+.brand{font-weight:900;font-size:13px;letter-spacing:.3em;text-transform:uppercase;margin:0;color:var(--muted)}
+.brand span{color:var(--blue)}
+
+nav.rail{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:4px;overflow-x:auto;padding-block:12px 16px;scrollbar-width:none}
+nav.rail::-webkit-scrollbar{display:none}
+nav.rail a{flex:0 0 auto;text-decoration:none;color:var(--muted);font-weight:700;font-size:14px;padding:8px 12px;border-radius:999px}
+nav.rail a.on{background:var(--surface2);color:var(--fg)}
+
+/* current workout heading */
+.current{padding:24px 0 8px}
+.current .lbl{font-weight:700;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+.current h2{font-weight:900;font-size:clamp(34px,9vw,52px);line-height:1;letter-spacing:-.035em;margin:0}
+.current .sub{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;color:var(--muted);font-size:14px}
+button.swap{font-weight:700;font-size:13px;background:none;border:1px solid var(--line);color:var(--fg);padding:9px 16px;border-radius:999px}
+button.swap:hover{border-color:var(--blue)}
+.chooser{display:flex;flex-direction:column;gap:6px;padding:14px 0 6px}
+.chooser button{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;background:var(--surface);border:1px solid transparent;border-radius:12px;padding:14px 16px;color:var(--fg);font-weight:700;font-size:16px}
+.chooser button small{color:var(--muted);font-weight:500;font-size:13px}
+.chooser button.cur{border-color:var(--blue)}
+.chooser button:hover{border-color:var(--line)}
+
+section.view{padding-block:8px 0}
+.dayhead{display:none}
+.session{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 14px;font-size:13px;color:var(--muted)}
+.session b{color:var(--fg);font-weight:700}
+button.ghost{font-weight:700;font-size:13px;background:none;border:1px solid var(--line);color:var(--muted);padding:8px 14px;border-radius:999px}
+button.ghost:hover{border-color:var(--blue);color:var(--fg)}
+button.ghost.primary{border-color:var(--blue);color:var(--blue)}
+
+.exlist{display:flex;flex-direction:column;gap:12px}
+.ex{display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto;gap:4px 14px;align-items:center;background:var(--surface);border-radius:16px;padding:18px 18px 16px}
+.ex.main{box-shadow:inset 3px 0 0 var(--blue)}
+.ex.done{opacity:.45}
 .ex.done .name{text-decoration:line-through}
-.ex input[type=checkbox]{width:22px;height:22px;accent-color:var(--acid);margin:0;cursor:pointer}
-.ex .name{font-weight:700;font-size:17px;line-height:1.2;min-width:0}
-.ex .name small{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
-.ex .spec{grid-column:2;display:flex;flex-wrap:wrap;gap:6px 14px;font-variant-numeric:tabular-nums;font-size:14px;color:var(--muted)}
-.ex .spec b{color:var(--fg);font-weight:600}
-.ex .load{grid-column:3;grid-row:1 / span 2;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
-.ex .load input{width:84px;background:var(--surface2);border:1px solid var(--line);color:var(--acid);font-family:var(--display);font-size:22px;text-align:right;padding:4px 8px;font-variant-numeric:tabular-nums}
-.ex .load input:focus{outline:2px solid var(--acid);border-color:var(--acid)}
-.ex .load label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-button.rest{font-family:var(--display);font-size:15px;letter-spacing:.08em;text-transform:uppercase;background:var(--surface2);border:1px solid var(--acid-dim);color:var(--acid);padding:4px 10px}
-button.rest:hover{background:var(--acid);color:var(--acid-ink)}
-@media (max-width:520px){.ex{grid-template-columns:30px 1fr}.ex .load{grid-column:1 / span 2;grid-row:auto;flex-direction:row;justify-content:space-between;align-items:center}.ex .load label{order:-1}}
+.ex input[type=checkbox]{grid-row:1 / span 2;width:24px;height:24px;accent-color:var(--blue);margin:0;cursor:pointer}
+.ex .name{font-weight:700;font-size:17px;line-height:1.25;min-width:0;letter-spacing:-.01em}
+.ex .meta{grid-column:2;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ex .meta b{color:var(--fg);font-weight:900;font-size:16px}
+.ex .meta small{font-size:12px}
+button.rest{background:none;border:0;padding:0;color:var(--blue);font-weight:700;font-size:13px}
+button.rest:hover{text-decoration:underline}
+.ex .load{grid-column:3;grid-row:1 / span 2;display:flex;align-items:baseline;gap:4px}
+.ex .load input{width:70px;background:var(--surface2);border:0;border-radius:10px;color:var(--fg);font-weight:900;font-size:22px;text-align:right;padding:8px 10px;font-variant-numeric:tabular-nums}
+.ex .load input:focus{outline:2px solid var(--blue)}
+.ex .load label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.ex .tip{grid-column:2 / span 2;font-size:13px;color:var(--muted);margin-top:4px}
 
-.note{display:flex;gap:10px;padding:12px 14px;margin-top:12px;font-size:15px;background:var(--surface);border:1px solid var(--line)}
-.note b{font-family:var(--display);font-weight:400;letter-spacing:.1em;text-transform:uppercase;font-size:13px;flex:0 0 auto;padding-top:2px}
-.note.ok b{color:var(--acid)} .note.ok{border-left:4px solid var(--acid)}
-.note.warn b{color:var(--warn)} .note.warn{border-left:4px solid var(--warn)}
-.note.danger b{color:var(--danger)} .note.danger{border-left:4px solid var(--danger)}
+details.notes{margin-top:22px}
+details.notes summary{cursor:pointer;color:var(--muted);font-size:13px;font-weight:700;list-style:none;padding:6px 0}
+details.notes summary::-webkit-details-marker{display:none}
+details.notes summary::before{content:"+ "}
+details[open].notes summary::before{content:"– "}
+.note{display:flex;gap:12px;padding:14px 0;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+.note b{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:10px;flex:0 0 72px;padding-top:4px;color:var(--blue)}
+.note.warn b{color:var(--warn)} .note.danger b{color:var(--danger)}
 
-.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px;margin-top:8px}
-.rule{background:var(--surface);border:1px solid var(--line);padding:14px 16px;min-width:0}
-.rule.hot{border-color:var(--danger)}
-.rule h3{margin:0 0 8px}
-h3{font-family:var(--display);font-weight:400;font-size:20px;letter-spacing:.08em;text-transform:uppercase;margin:26px 0 8px;color:var(--acid)}
-.rule.hot h3{color:var(--danger)}
-.rule ul{margin:0;padding-left:18px} .rule li{margin-bottom:6px}
-.prose{max-width:66ch} .prose p{margin:0 0 12px}
-.tablewrap{overflow-x:auto;border:1px solid var(--line);background:var(--surface);margin-top:10px}
-table{border-collapse:collapse;width:100%;min-width:600px}
-th{font-family:var(--display);font-weight:400;letter-spacing:.1em;text-transform:uppercase;font-size:12px;color:var(--muted);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
-td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top} tr:last-child td{border-bottom:0}
-td.k{font-weight:700;color:var(--acid)}
-.hist{margin-top:18px}
-.hist table{min-width:0}
-.hist td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
-footer{margin-top:36px;color:var(--muted);font-size:14px;max-width:66ch;font-style:italic}
+h2.static{font-weight:900;font-size:clamp(30px,8vw,44px);line-height:1;letter-spacing:-.035em;margin:24px 0 8px}
+.focus{color:var(--muted);margin:0 0 22px;font-size:15px}
+h3{font-weight:700;font-size:11px;letter-spacing:.26em;text-transform:uppercase;margin:34px 0 12px;color:var(--blue)}
+.rules{display:flex;flex-direction:column;gap:28px}
+.rule h3{margin:0 0 10px} .rule.hot h3{color:var(--danger)}
+.rule ul{margin:0;padding-left:18px;color:#c9cfdb} .rule li{margin-bottom:8px}
+.prose{max-width:62ch;color:#c9cfdb} .prose p{margin:0 0 14px}
+.tablewrap{overflow-x:auto;margin-top:6px}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
+th{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:10px;color:var(--muted);text-align:left;padding:10px 10px 10px 0;border-bottom:1px solid var(--line)}
+td{padding:12px 10px 12px 0;border-bottom:1px solid var(--line);vertical-align:top;color:#c9cfdb} tr:last-child td{border-bottom:0}
+td.k{font-weight:700;color:var(--fg)}
+.hist{margin-top:26px} .hist table{min-width:0} .hist td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+footer{margin-top:48px;color:var(--muted);font-size:14px;max-width:62ch}
 
-/* timer dock */
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(10,11,10,.96);border-top:2px solid var(--acid);
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px calc(10px + env(safe-area-inset-bottom,0px))}
-.dock .in{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.clock{font-family:var(--display);font-size:52px;line-height:1;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:var(--acid);min-width:150px}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-radius:20px 20px 0 0;
+  padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px));padding-block:14px calc(14px + env(safe-area-inset-bottom,0px))}
+.dock .in{max-width:720px;margin:0 auto}
+.dock .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.clock{font-weight:900;font-size:48px;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--fg)}
 .clock.alarm{color:var(--danger);animation:blink .5s steps(2) 6}
 @keyframes blink{to{opacity:.3}}
-.dock .lbl{font-family:var(--display);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
-.presets{display:flex;gap:6px;flex-wrap:wrap}
-.presets button,.dock .ctl button{font-family:var(--display);font-size:15px;letter-spacing:.08em;text-transform:uppercase;background:var(--surface2);border:1px solid var(--line);color:var(--fg);padding:8px 12px}
-.presets button:hover{border-color:var(--acid);color:var(--acid)}
-.dock .ctl{display:flex;gap:6px;margin-left:auto}
-.dock .ctl .go{background:var(--acid);color:var(--acid-ink);border-color:var(--acid)}
-.bar{position:absolute;left:0;top:-2px;height:2px;background:var(--fg);width:0%}
+.dock .lbl{font-weight:700;font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.presets{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.presets button{font-weight:700;font-size:13px;background:var(--surface2);border:0;color:var(--fg);padding:9px 13px;border-radius:999px}
+.presets button:hover{background:var(--line)}
+.dock .ctl{display:flex;gap:6px}
+.dock .ctl button{font-weight:700;font-size:13px;border:1px solid var(--line);background:none;color:var(--muted);padding:12px 16px;border-radius:999px}
+.dock .ctl .go{background:var(--blue);color:var(--blue-ink);border-color:var(--blue);padding:12px 22px}
+.bar{position:absolute;left:0;top:0;height:2px;background:var(--blue);width:0%;border-radius:2px}
 @media (prefers-reduced-motion:reduce){.clock.alarm{animation:none}}
+@media (max-width:480px){.ex{padding:16px 14px;gap:4px 12px}.ex .load input{width:62px;font-size:19px;padding:7px 8px}.ex .name{font-size:16px}}
 </style>
-
-
 </head>
 <body>
 <div class="wrap">
-<header class="hero">
-  <h1 class="brand"><small>fase 6 · reconstrução</small>bezzi<br>Workout</h1>
-  <div class="today"><div class="lbl">Hoje</div><div class="val" id="todayLbl">—</div></div>
-</header>
-<div class="stripe"></div>
+<header class="hero"><h1 class="brand">bezzi <span>Workout</span> · fase 6</h1></header>
 
 <nav class="rail" id="rail">
-  <a href="#dia-1" data-dow="1">Seg<small>Peito · Tríceps</small></a>
-  <a href="#dia-2" data-dow="2">Ter<small>Costas largura</small></a>
-  <a href="#dia-3" data-dow="3">Qua<small>Pernas A</small></a>
-  <a href="#dia-4" data-dow="4">Qui<small>Ombros · Braços</small></a>
-  <a href="#dia-5" data-dow="5">Sex<small>Pernas B</small></a>
-  <a href="#dia-6" data-dow="6">Sáb<small>Costas espessura</small></a>
-  <a href="#cardio" data-dow="0">Dom<small>Descanso</small></a>
-  <a href="#intro">Bloco<small>visão geral</small></a>
-  <a href="#dieta">Dieta<small>superávit</small></a>
-  <a href="#regras">Regras<small>hérnia · voz</small></a>
+  <a href="#treino">Treino</a>
+  <a href="#intro">Bloco</a>
+  <a href="#dieta">Dieta</a>
+  <a href="#regras">Regras</a>
+  <a href="#descanso">Descanso</a>
 </nav>
 
-<section class="view" id="intro" hidden>
-  <h2>O <span>bloco</span></h2>
-  <p class="focus">Fase 6 é reconstrução: menos séries, mais carga, mais descanso, e comida. 8 semanas.</p>
-  <div class="prose">
-    <p>A Fase 5 terminou com perda de peso. Com pouca gordura e peso em queda, parte do que saiu foi músculo. O próximo bloco existe para recuperar isso: o volume cai cerca de 30% em relação à Fase 5, cada dia tem um lift principal a 6–8 reps com descanso longo, e o resto é o mínimo para manter o que já funciona (lateral 3× por semana, costas em largura e espessura, dois dias de perna).</p>
-    <p>Treino de volume alto em déficit só queima mais. Então a regra deste bloco é simples: a sessão mais curta e a dieta mais pesada. Se o peso não subir, o treino não vai resolver.</p>
-    <p>Semana 1: RIR 2–3 em tudo, reaprendendo as cargas. Semanas 2–7: progressão dupla (sobe carga quando fechar o topo da faixa em todas as séries). Semana 8: deload. Cardio HIIT sai do bloco; caminhada leve no domingo se quiser.</p>
-    <p>O app reconhece o dia da semana e abre o treino certo. As cargas da Fase 5 foram zeradas porque as faixas mudaram; anota as novas na semana 1.</p>
+<div id="treinoBar">
+  <div class="current">
+    <div class="lbl">Treino atual</div>
+    <h2 id="curLbl">—</h2>
+    <div class="sub"><span id="nextLbl"></span><button class="swap" id="swapBtn" type="button">Trocar treino</button></div>
   </div>
-  <div class="note ok"><b>Ideia</b><span>Menos é mais quando o corpo está recuperando: 5–6 exercícios por dia, um deles pesado, e sai da academia em 50 minutos com fome.</span></div>
-  <div class="note danger"><b>Hérnia</b><span>Carga mais alta pede mais atenção, não menos. Zero Valsalva. Se uma carga só sobe prendendo o ar, ela é alta demais. Pressão ou abaulamento no umbigo: para na hora.</span></div>
+  <div class="chooser" id="chooser" hidden></div>
+</div>
+
+<section class="view" id="intro" hidden>
+  <h2 class="static">O bloco</h2>
+  <p class="focus">Reconstrução. Menos séries, mais carga, mais descanso, e comida. 8 semanas.</p>
+  <div class="prose">
+    <p>A Fase 5 terminou com perda de peso. Com pouca gordura e peso em queda, parte do que saiu foi músculo. Este bloco existe para recuperar isso: o volume cai cerca de 30%, cada treino tem um lift principal a 6–8 reps com descanso longo, e o resto é o mínimo para manter o que já funciona.</p>
+    <p>Semana 1: RIR 2–3, reaprendendo as cargas. Semanas 2–7: sobe carga quando fechar o topo da faixa em todas as séries. Semana 8: deload. Cardio HIIT fica de fora.</p>
+    <p>Os treinos não estão presos ao dia da semana. "Fechar sessão" avança para o próximo; "Trocar treino" escolhe outro quando o dia está curto. A ordem ideal é 1 → 6, mas pular um e voltar depois é melhor que não treinar.</p>
+    <p>Se o peso não subir, o treino não vai resolver. A aba Dieta é a parte mais importante deste bloco.</p>
+  </div>
 </section>
 
 <section class="view" id="dia-1" hidden data-day="d1" data-title="Peito + Tríceps">
-  <div class="dayhead"><div><h2>Dia 1 · <span>Peito + Tríceps</span></h2><p class="focus">Inclinado pesado lidera. 6 exercícios, acabou.</p></div>
-  <div class="session"><span class="pill">Feitos <b class="cnt">0/0</b></span><span class="pill">Sessão <b class="elapsed">00:00</b></span><button class="ghost finish">Fechar sessão</button></div></div>
+  <div class="session"><span>Feitos <b class="cnt">0/0</b> · Sessão <b class="elapsed">00:00</b></span><button class="ghost primary finish">Fechar sessão</button></div>
   <div class="exlist"></div>
-  <div class="note ok"><b>Por quê</b><span>Supino inclinado a 6–8 com 2,5 min de descanso é onde o peito vai ganhar massa neste bloco. O resto é manutenção.</span></div>
-<div class="note warn"><b>Técnica</b><span>Nos 6–8, o tempo ainda vale: 3s descendo, 1s de pausa. Pesado não é rápido.</span></div>
+  <details class="notes"><summary>Notas do treino</summary>
+    <div class="note"><b>Por quê</b><span>Supino inclinado a 6–8 com 2,5 min de descanso é onde o peito ganha massa neste bloco. O resto é manutenção.</span></div>
+    <div class="note warn"><b>Técnica</b><span>Nos 6–8 o tempo ainda vale: 3s descendo, 1s de pausa. Pesado não é rápido.</span></div>
+  </details>
   <div class="hist"></div>
 </section>
 
 <section class="view" id="dia-2" hidden data-day="d2" data-title="Costas largura + Bíceps">
-  <div class="dayhead"><div><h2>Dia 2 · <span>Costas largura + Bíceps</span></h2><p class="focus">Puxada aberta pesada lidera. Bíceps a 8–10.</p></div>
-  <div class="session"><span class="pill">Feitos <b class="cnt">0/0</b></span><span class="pill">Sessão <b class="elapsed">00:00</b></span><button class="ghost finish">Fechar sessão</button></div></div>
+  <div class="session"><span>Feitos <b class="cnt">0/0</b> · Sessão <b class="elapsed">00:00</b></span><button class="ghost primary finish">Fechar sessão</button></div>
   <div class="exlist"></div>
-  <div class="note danger"><b>Hérnia</b><span>Nada de barra fixa com anilha no cinto. Puxada pesada na máquina ou colete de carga.</span></div>
+  <details class="notes"><summary>Notas do treino</summary>
+    <div class="note danger"><b>Hérnia</b><span>Nada de barra fixa com anilha no cinto. Puxada pesada na máquina ou colete de carga.</span></div>
+  </details>
   <div class="hist"></div>
 </section>
 
-<section class="view" id="dia-3" hidden data-day="d3" data-title="Pernas A + Core">
-  <div class="dayhead"><div><h2>Dia 3 · <span>Pernas A (quad) + Core</span></h2><p class="focus">Hack a 6–8 com 3 min de descanso. Só 5 exercícios.</p></div>
-  <div class="session"><span class="pill">Feitos <b class="cnt">0/0</b></span><span class="pill">Sessão <b class="elapsed">00:00</b></span><button class="ghost finish">Fechar sessão</button></div></div>
+<section class="view" id="dia-3" hidden data-day="d3" data-title="Pernas A · Quad">
+  <div class="session"><span>Feitos <b class="cnt">0/0</b> · Sessão <b class="elapsed">00:00</b></span><button class="ghost primary finish">Fechar sessão</button></div>
   <div class="exlist"></div>
-  <div class="note ok"><b>Por quê</b><span>Perna foi o que mais sentiu a perda de peso. Hack pesado com descanso longo é o estímulo mais eficiente que existe para quad sem carga na coluna.</span></div>
-<div class="note danger"><b>Hérnia</b><span>Leg press e hack: pare a descida antes de o quadril enrolar. Expira na subida. Core suave, nunca travado.</span></div>
+  <details class="notes"><summary>Notas do treino</summary>
+    <div class="note"><b>Por quê</b><span>Perna foi o que mais sentiu a perda de peso. Hack pesado com descanso longo é o estímulo mais eficiente para quad sem carga na coluna.</span></div>
+    <div class="note danger"><b>Hérnia</b><span>Leg press e hack: pare a descida antes de o quadril enrolar. Expira na subida. Core suave, nunca travado.</span></div>
+  </details>
   <div class="hist"></div>
 </section>
 
 <section class="view" id="dia-4" hidden data-day="d4" data-title="Ombros + Braços">
-  <div class="dayhead"><div><h2>Dia 4 · <span>Ombros + Braços</span></h2><p class="focus">Lateral primeiro, press pesado depois, braços no fim.</p></div>
-  <div class="session"><span class="pill">Feitos <b class="cnt">0/0</b></span><span class="pill">Sessão <b class="elapsed">00:00</b></span><button class="ghost finish">Fechar sessão</button></div></div>
+  <div class="session"><span>Feitos <b class="cnt">0/0</b> · Sessão <b class="elapsed">00:00</b></span><button class="ghost primary finish">Fechar sessão</button></div>
   <div class="exlist"></div>
-  <div class="note ok"><b>Por quê</b><span>Lateral-first continua. O desenvolvimento a 6–8 é o lift principal. Braços entram aqui com mais carga que na Fase 5 porque o volume total caiu.</span></div>
-<div class="note warn"><b>Myo-reps</b><span>Só 2 séries agora. Leva até parar, 15s, 3–5 reps, repete até não fechar 3. Shrugs continuam fora.</span></div>
+  <details class="notes"><summary>Notas do treino</summary>
+    <div class="note"><b>Por quê</b><span>Lateral primeiro, fresco. O desenvolvimento a 6–8 é o lift principal. Braços entram aqui com mais carga porque o volume total caiu.</span></div>
+    <div class="note warn"><b>Myo-reps</b><span>Leva até parar, 15s, 3–5 reps, repete até não fechar 3. Shrugs continuam fora.</span></div>
+  </details>
   <div class="hist"></div>
 </section>
 
-<section class="view" id="dia-5" hidden data-day="d5" data-title="Pernas B + Core">
-  <div class="dayhead"><div><h2>Dia 5 · <span>Pernas B (posterior) + Core</span></h2><p class="focus">Hip thrust pesado a 8–10. Romeno continua leve.</p></div>
-  <div class="session"><span class="pill">Feitos <b class="cnt">0/0</b></span><span class="pill">Sessão <b class="elapsed">00:00</b></span><button class="ghost finish">Fechar sessão</button></div></div>
+<section class="view" id="dia-5" hidden data-day="d5" data-title="Pernas B · Posterior">
+  <div class="session"><span>Feitos <b class="cnt">0/0</b> · Sessão <b class="elapsed">00:00</b></span><button class="ghost primary finish">Fechar sessão</button></div>
   <div class="exlist"></div>
-  <div class="note danger"><b>Hérnia</b><span>Romeno com halteres, RIR 2 fixo, lombar neutra, expira subindo. Hip thrust: pad no quadril, não no abdômen; expira no topo.</span></div>
+  <details class="notes"><summary>Notas do treino</summary>
+    <div class="note danger"><b>Hérnia</b><span>Romeno com halteres, RIR 2 fixo, lombar neutra, expira subindo. Hip thrust: pad no quadril, não no abdômen; expira no topo.</span></div>
+  </details>
   <div class="hist"></div>
 </section>
 
 <section class="view" id="dia-6" hidden data-day="d6" data-title="Costas espessura">
-  <div class="dayhead"><div><h2>Dia 6 · <span>Costas espessura + Posterior de ombro</span></h2><p class="focus">Remada apoiada a 6–8 lidera. Tudo com apoio de peito.</p></div>
-  <div class="session"><span class="pill">Feitos <b class="cnt">0/0</b></span><span class="pill">Sessão <b class="elapsed">00:00</b></span><button class="ghost finish">Fechar sessão</button></div></div>
+  <div class="session"><span>Feitos <b class="cnt">0/0</b> · Sessão <b class="elapsed">00:00</b></span><button class="ghost primary finish">Fechar sessão</button></div>
   <div class="exlist"></div>
-  <div class="note ok"><b>Por quê</b><span>Largura na terça, espessura no sábado. Zero remada curvada livre.</span></div>
+  <details class="notes"><summary>Notas do treino</summary>
+    <div class="note"><b>Por quê</b><span>Largura no 2, espessura no 6. Toda remada com apoio de peito; zero remada curvada livre.</span></div>
+  </details>
   <div class="hist"></div>
 </section>
 
-<section class="view" id="cardio" hidden>
-  <h2>Domingo · <span>Descanso</span></h2>
-  <p class="focus">Neste bloco o cardio HIIT sai. Recuperação e comida são o treino do domingo.</p>
+<section class="view" id="descanso" hidden>
+  <h2 class="static">Descanso</h2>
+  <p class="focus">Sem HIIT neste bloco. Recuperação e comida são o treino do dia de folga.</p>
   <div class="rules">
-    <div class="rule"><h3>O que fazer</h3><ul><li>Nada de treino. Caminhada leve de 20–30 min se quiser.</li><li>Prepara a comida da semana (marmita, shake pronto no congelador).</li><li>Pesagem é na segunda em jejum, não hoje.</li></ul></div>
-    <div class="rule"><h3>O que não fazer</h3><ul><li>HIIT de bike ou remo. Volta na próxima fase, se o peso estiver subindo.</li><li>Compensar com cardio por ter comido muito. Comer muito é o objetivo.</li></ul></div>
+    <div class="rule"><h3>Fazer</h3><ul><li>Caminhada leve de 20–30 min, se quiser.</li><li>Preparar a comida da semana. Shake pronto no congelador.</li><li>Pesagem na segunda em jejum.</li></ul></div>
+    <div class="rule"><h3>Não fazer</h3><ul><li>HIIT de bike ou remo. Volta na próxima fase, se o peso estiver subindo.</li><li>Cardio para compensar comida. Comer muito é o objetivo.</li></ul></div>
   </div>
 </section>
 
 <section class="view" id="dieta" hidden>
-  <h2>Dieta · <span>Superávit</span></h2>
+  <h2 class="static">Dieta</h2>
   <p class="focus">Você perdeu peso comendo "4.000 kcal". Então 4.000 não aconteceu. Este bloco mede, não estima.</p>
   <div class="rules">
     <div class="rule hot"><h3>Ponto de partida</h3><ul>
-      <li><b>Calorias:</b> peso atual × 44 kcal. Exemplo: 75 kg → 3.300 kcal/dia. Esse é o chão, não o teto.</li>
-      <li><b>Proteína:</b> 2 g por kg (75 kg → 150 g). Mais que isso não ajuda e rouba espaço de carbo.</li>
-      <li><b>Carboidrato:</b> o resto. Carbo é o que faz a carga subir e o peso subir. Arroz, batata, pão, aveia, fruta, suco.</li>
-      <li><b>Gordura:</b> 0,8–1 g/kg. Não precisa contar se cobrir o resto.</li>
+      <li>Calorias: peso atual × 44. Exemplo: 75 kg → 3.300 kcal/dia. É o chão, não o teto.</li>
+      <li>Proteína: 2 g por kg (75 kg → 150 g).</li>
+      <li>Carboidrato: o resto. É o que faz a carga e o peso subirem. Arroz, batata, pão, aveia, fruta, suco.</li>
+      <li>Gordura: 0,8–1 g/kg. Não precisa contar se cobrir o resto.</li>
     </ul></div>
     <div class="rule"><h3>Ajuste semanal</h3><ul>
       <li>Pesa toda segunda em jejum. Anota.</li>
-      <li>Alvo: <b>+0,3 a +0,5 kg por semana</b>. Mais que isso vira gordura, menos é pouco.</li>
+      <li>Alvo: +0,3 a +0,5 kg por semana.</li>
       <li>Duas segundas sem subir → +250 kcal/dia. Subiu mais de 0,7 kg → −150.</li>
-      <li>Não decide por um dia. Decide pela média da semana.</li>
+      <li>Decide pela média da semana, nunca por um dia.</li>
     </ul></div>
     <div class="rule"><h3>Como conseguir comer</h3><ul>
-      <li><b>Shake de 1.000 kcal</b> (bebe, não mastiga): 500 ml leite integral, 80 g aveia, 2 scoops whey, 2 colheres de pasta de amendoim, 1 banana, mel. Bate e pronto. Um por dia resolve metade do problema.</li>
+      <li>Shake de 1.000 kcal, um por dia: 500 ml leite integral, 80 g aveia, 2 scoops whey, 2 colheres de pasta de amendoim, 1 banana, mel.</li>
       <li>Caloria líquida ajuda: suco de uva integral, leite, açaí.</li>
-      <li>4 refeições fixas em horário fixo. Fome não é o gatilho, relógio é.</li>
-      <li>Pós-treino em até 1 h: carbo + proteína, sempre.</li>
+      <li>4 refeições em horário fixo. Relógio é o gatilho, não fome.</li>
+      <li>Pós-treino em até 1 h: carbo + proteína.</li>
       <li>Dia de show ou gravação: o shake vai junto.</li>
     </ul></div>
-    <div class="rule"><h3>O que não fazer</h3><ul>
-      <li>Pular refeição porque o abdômen está bonito. O abdômen está bonito porque o peso caiu; é isso que está sendo corrigido.</li>
+    <div class="rule"><h3>Não fazer</h3><ul>
+      <li>Pular refeição porque o abdômen está bonito. Ele está bonito porque o peso caiu; é isso que está sendo corrigido.</li>
       <li>Cardio para compensar.</li>
       <li>Cortar carbo à noite. À noite é quando dá para comer mais.</li>
     </ul></div>
@@ -240,31 +244,31 @@ footer{margin-top:36px;color:var(--muted);font-size:14px;max-width:66ch;font-sty
 </section>
 
 <section class="view" id="regras" hidden>
-  <h2><span>Regras</span></h2>
+  <h2 class="static">Regras</h2>
   <p class="focus">Hérnia, voz, tempo, progressão.</p>
   <div class="rules">
     <div class="rule hot"><h3>Hérnia umbilical</h3><ul>
       <li>Nunca segure o ar e force (Valsalva). Expira no esforço.</li>
-      <li>Core sempre ligado e suave, nunca contraído ao máximo.</li>
+      <li>Core ligado e suave, nunca contraído ao máximo.</li>
       <li>Sem carga axial livre pesada: zero terra, agachamento livre pesado, remada curvada livre, mergulho com cinto, barra fixa com anilha.</li>
       <li>Core só anti-extensão e anti-rotação. Nada de abdominal com carga, sit-up ou elevação de pernas pendurado.</li>
       <li>Pressão ou abaulamento perto do umbigo: para na hora, encerra o exercício no dia, reduz a carga na próxima.</li>
-      <li>Nos 6–8 reps deste bloco, se só sobe com apneia, é carga demais. Troca por 8–10 mais leve.</li>
+      <li>Nos 6–8, se só sobe com apneia, é carga demais. Troca por 8–10 mais leve.</li>
     </ul></div>
-    <div class="rule"><h3>Singer-safe</h3><ul>
-      <li>Sem shrug / trapézio pesado.</li>
+    <div class="rule"><h3>Voz</h3><ul>
+      <li>Sem shrug ou trapézio pesado.</li>
       <li>Sem rep moída que trava mandíbula ou pescoço. Garganta solta.</li>
       <li>Dia de show ou gravação: perna ou braço, não ombro nem costas.</li>
     </ul></div>
     <div class="rule"><h3>Tempo e RIR</h3><ul>
       <li>3-1-1 = 3s descendo, 1s pausa, 1s subindo. Vale também nos 6–8.</li>
       <li>RIR = reps na reserva. 0 é falha técnica, não forma quebrada.</li>
-      <li>Descanso longo nos lifts principais é obrigatório. O timer está aí para isso.</li>
+      <li>Descanso longo nos lifts principais é obrigatório.</li>
     </ul></div>
     <div class="rule"><h3>Progressão</h3><ul>
-      <li>Sem 1: RIR 2–3, reaprende as cargas, anota tudo.</li>
-      <li>Sem 2–7: progressão dupla. Fechou o topo da faixa em todas as séries → sobe carga (2,5 kg halteres, 5 kg máquina).</li>
-      <li>Sem 8: deload. Metade das séries, ~80% das cargas.</li>
+      <li>Semana 1: RIR 2–3, reaprende as cargas.</li>
+      <li>Semanas 2–7: fechou o topo da faixa em todas as séries → sobe carga (2,5 kg halteres, 5 kg máquina).</li>
+      <li>Semana 8: deload. Metade das séries, ~80% das cargas.</li>
       <li>Lift principal estagnou 2 semanas: come mais antes de mexer no treino.</li>
     </ul></div>
   </div>
@@ -272,66 +276,70 @@ footer{margin-top:36px;color:var(--muted);font-size:14px;max-width:66ch;font-sty
   <div class="tablewrap"><table>
     <thead><tr><th>Área</th><th>Mudança</th><th>Por quê</th></tr></thead>
     <tbody>
-      <tr><td class="k">Volume</td><td>~30% menos séries; 5–6 exercícios por dia</td><td>Recuperar massa em superávit, não acumular fadiga</td></tr>
-      <tr><td class="k">Carga</td><td>Um lift principal por dia a 6–8 com 2,5–3 min de descanso</td><td>Estímulo de força é o que mais sinaliza reconstrução</td></tr>
-      <tr><td class="k">Pernas</td><td>Dois dias mantidos, menos acessórios, hack e hip thrust pesados</td><td>Perna foi o que mais perdeu</td></tr>
-      <tr><td class="k">Braços</td><td>Vão para o dia de ombro com mais carga</td><td>Menos séries espalhadas, mais intensidade por sessão</td></tr>
+      <tr><td class="k">Volume</td><td>~30% menos séries; 5–6 exercícios por treino</td><td>Recuperar massa, não acumular fadiga</td></tr>
+      <tr><td class="k">Carga</td><td>Um lift principal a 6–8 com 2,5–3 min de descanso</td><td>Força é o sinal mais forte de reconstrução</td></tr>
+      <tr><td class="k">Pernas</td><td>Dois treinos, menos acessórios, hack e hip thrust pesados</td><td>Perna foi o que mais perdeu</td></tr>
+      <tr><td class="k">Braços</td><td>Vão para o treino de ombro com mais carga</td><td>Menos séries espalhadas, mais intensidade</td></tr>
       <tr><td class="k">Cardio</td><td>HIIT removido</td><td>Cada caloria gasta é uma a menos para reconstruir</td></tr>
-      <tr><td class="k">Dieta</td><td>Aba própria, calorias por kg, ajuste semanal pela balança</td><td>A estimativa de 4.000 não se sustentou; agora é medido</td></tr>
-      <tr><td class="k">Hérnia</td><td>Regras iguais; 6–8 só sem apneia</td><td>Carga maior exige mais disciplina de respiração</td></tr>
+      <tr><td class="k">Dieta</td><td>Calorias por kg, ajuste semanal pela balança</td><td>A estimativa de 4.000 não se sustentou</td></tr>
+      <tr><td class="k">Sequência</td><td>Treino atual + trocar, sem dia da semana</td><td>Dia curto não quebra a semana</td></tr>
     </tbody></table></div>
   <h3>Dados</h3>
-  <p class="prose">Tudo (checks, cargas, histórico de sessões) fica salvo só neste navegador. <button class="ghost" id="wipe" type="button">Apagar tudo</button></p>
+  <p class="prose">Checks, cargas, histórico e treino atual ficam salvos só neste navegador. <button class="ghost" id="wipe" type="button">Apagar tudo</button></p>
 </section>
 
-<footer>A Fase 5 provou que o treino não é o problema. A Fase 6 é treinar menos, comer mais e deixar a balança subir. O shape que você quer está do outro lado de 5 kg.</footer>
+<footer>Treinar menos, comer mais, deixar a balança subir.</footer>
 </div>
 
 <div class="dock" id="dock">
   <div class="bar" id="bar"></div>
   <div class="in">
-    <div><div class="lbl">Descanso</div><div class="clock" id="clock">02:30</div></div>
-    <div class="presets" id="presets">
-      <button type="button" data-s="45">45s</button><button type="button" data-s="60">60s</button><button type="button" data-s="90">90s</button><button type="button" data-s="120">2 min</button><button type="button" data-s="150">2:30</button><button type="button" data-s="180">3 min</button>
+    <div class="row">
+      <div><div class="lbl">Descanso</div><div class="clock" id="clock">02:30</div></div>
+      <div class="ctl"><button type="button" class="go" id="startBtn">Iniciar</button><button type="button" id="resetBtn">Zerar</button></div>
     </div>
-    <div class="ctl"><button type="button" class="go" id="startBtn">Iniciar</button><button type="button" id="resetBtn">Zerar</button></div>
+    <div class="presets" id="presets">
+      <button type="button" data-s="60">1:00</button><button type="button" data-s="90">1:30</button><button type="button" data-s="120">2:00</button><button type="button" data-s="150">2:30</button><button type="button" data-s="180">3:00</button>
+    </div>
   </div>
 </div>
 
 <script>
 (function(){
-  /* ---------- program data ---------- */
+  /* [name, sets×reps, tempo, rest s, RIR, note, main?] */
   var P={
-    d1:[["Supino inclinado halteres","4 × 6–8","3-1-1",150,"1–2","o lift principal do dia: persegue carga"],["Chest press máquina (plano)","3 × 8–10","3-0-1",120,"1"],["Crossover baixo → alto","2 × 12–15","2-1-2",60,"0–1"],["Tríceps corda overhead (cabo)","3 × 10–12","3-0-1",75,"1"],["Pushdown barra reta","2 × 12–15","2-0-1",60,"0–1"],["Elevação lateral cabo","2 × 15–20","2-0-1",45,"1","leve, frequência"]],
-    d2:[["Puxada aberta pronada","4 × 6–8","3-1-1",150,"1–2","ou puxada pesada na máquina"],["Puxada unilateral cabo (neutra)","3 × 8–10 cada","3-1-1",90,"1"],["Pullover máquina ou corda","3 × 12–15","2-1-2",60,"0–1"],["Rosca inclinada halteres","3 × 8–10","3-0-1",75,"1"],["Rosca martelo corda (cabo)","2 × 10–12","3-0-1",60,"0–1"],["Dead bug","3 × 10 cada","controlado",45,"—","expira lento"]],
-    d3:[["Hack squat","4 × 6–8","3-1-1",180,"1–2","pausa de 1s embaixo; lift principal"],["Leg press (pé médio, bilateral)","3 × 10–12","2-1-1",120,"1"],["Cadeira extensora","3 × 12–15","2-1-2",60,"0–1","parciais alongadas na última"],["Panturrilha em pé","4 × 8–12","2-1-2",60,"0–1"],["Pallof press meio-ajoelhado","3 × 10 cada","2-1-2",45,"—"]],
-    d4:[["Elevação lateral cabo unilateral","4 × 12–15 cada","2-1-1",60,"0–1","PRIMEIRO, fresco"],["Desenvolvimento máquina ou halteres","4 × 6–8","3-0-1",150,"1–2","sentado, com encosto; lift principal"],["Elevação lateral halteres + myo-reps","2 × 10–12","2-0-1",75,"0"],["Peck deck inverso","3 × 15","2-1-2",45,"0–1"],["Rosca Scott unilateral","3 × 10–12 cada","3-0-1",60,"0–1"],["Tríceps overhead halter unilateral","3 × 10–12 cada","3-0-1",60,"1"]],
-    d5:[["Mesa flexora (deitado)","4 × 8–10","3-1-1",90,"1"],["Hip thrust máquina ou Smith","4 × 8–10","2-1-2",120,"1","1s de contração no topo; lift principal"],["Stiff romeno halteres","3 × 10–12","3-1-1",120,"2","leve/moderado, RIR 2 fixo"],["Cadeira abdutora","2 × 15","2-1-2",45,"0–1"],["Panturrilha sentado","3 × 12–15","2-1-2",45,"0"],["Prancha lateral com alcance","3 × 30–45s cada","hold",45,"—"]],
-    d6:[["Remada apoiada no peito","4 × 6–8","3-0-1",150,"1–2","máquina ou T-bar com apoio; lift principal"],["Remada unilateral halter","3 × 8–10 cada","3-0-1",90,"1","peito apoiado no banco"],["Remada baixa cabo (neutra, fechada)","3 × 10–12","2-1-2",75,"0–1"],["Crucifixo inverso inclinado (prono)","3 × 15–20","2-1-2",45,"0–1"],["Face pull","2 × 20","2-1-1",45,"1"],["Anti-rotação cabo meio-ajoelhado","3 × 20–30s cada","hold",45,"—"]]
+    d1:[["Supino inclinado halteres","4 × 6–8","3-1-1",150,"1–2","",1],["Chest press máquina","3 × 8–10","3-0-1",120,"1"],["Crossover baixo → alto","2 × 12–15","2-1-2",60,"0–1"],["Tríceps corda overhead","3 × 10–12","3-0-1",75,"1"],["Pushdown barra reta","2 × 12–15","2-0-1",60,"0–1"],["Elevação lateral cabo","2 × 15–20","2-0-1",45,"1","leve"]],
+    d2:[["Puxada aberta pronada","4 × 6–8","3-1-1",150,"1–2","ou puxada pesada na máquina",1],["Puxada unilateral cabo","3 × 8–10 cada","3-1-1",90,"1","pegada neutra"],["Pullover máquina ou corda","3 × 12–15","2-1-2",60,"0–1"],["Rosca inclinada halteres","3 × 8–10","3-0-1",75,"1"],["Rosca martelo corda","2 × 10–12","3-0-1",60,"0–1"],["Dead bug","3 × 10 cada","lento",45,"—","expira devagar"]],
+    d3:[["Hack squat","4 × 6–8","3-1-1",180,"1–2","pausa de 1s embaixo",1],["Leg press","3 × 10–12","2-1-1",120,"1","pé médio"],["Cadeira extensora","3 × 12–15","2-1-2",60,"0–1","parciais alongadas na última"],["Panturrilha em pé","4 × 8–12","2-1-2",60,"0–1"],["Pallof press","3 × 10 cada","2-1-2",45,"—","meio-ajoelhado"]],
+    d4:[["Elevação lateral cabo unilateral","4 × 12–15 cada","2-1-1",60,"0–1","primeiro, fresco"],["Desenvolvimento máquina ou halteres","4 × 6–8","3-0-1",150,"1–2","sentado, com encosto",1],["Elevação lateral halteres + myo-reps","2 × 10–12","2-0-1",75,"0"],["Peck deck inverso","3 × 15","2-1-2",45,"0–1"],["Rosca Scott unilateral","3 × 10–12 cada","3-0-1",60,"0–1"],["Tríceps overhead halter unilateral","3 × 10–12 cada","3-0-1",60,"1"]],
+    d5:[["Mesa flexora","4 × 8–10","3-1-1",90,"1"],["Hip thrust máquina ou Smith","4 × 8–10","2-1-2",120,"1","1s de contração no topo",1],["Stiff romeno halteres","3 × 10–12","3-1-1",120,"2","leve, RIR 2 fixo"],["Cadeira abdutora","2 × 15","2-1-2",45,"0–1"],["Panturrilha sentado","3 × 12–15","2-1-2",45,"0"],["Prancha lateral","3 × 30–45s cada","hold",45,"—","com alcance"]],
+    d6:[["Remada apoiada no peito","4 × 6–8","3-0-1",150,"1–2","máquina ou T-bar com apoio",1],["Remada unilateral halter","3 × 8–10 cada","3-0-1",90,"1","peito apoiado no banco"],["Remada baixa cabo","3 × 10–12","2-1-2",75,"0–1","neutra, fechada"],["Crucifixo inverso inclinado","3 × 15–20","2-1-2",45,"0–1"],["Face pull","2 × 20","2-1-1",45,"1"],["Anti-rotação cabo","3 × 20–30s cada","hold",45,"—","meio-ajoelhado"]]
   };
-  var DOW=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"], DAYNAME={1:"dia-1",2:"dia-2",3:"dia-3",4:"dia-4",5:"dia-5",6:"dia-6",0:"cardio"};
+  var ORDER=["d1","d2","d3","d4","d5","d6"];
 
-  /* ---------- storage ---------- */
   function get(k,d){try{var v=localStorage.getItem("mw6:"+k);return v?JSON.parse(v):d}catch(e){return d}}
   function set(k,v){try{localStorage.setItem("mw6:"+k,JSON.stringify(v))}catch(e){}}
   function todayKey(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
   function fmt(s){s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
+  function restLbl(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
 
-  /* ---------- build day views ---------- */
   var views=[].slice.call(document.querySelectorAll("section.view"));
-  views.forEach(function(v){
-    var day=v.getAttribute("data-day"); if(!day)return;
-    var list=v.querySelector(".exlist"), ex=P[day];
+  var dayViews={}; views.forEach(function(v){var d=v.getAttribute("data-day"); if(d)dayViews[d]=v});
+  var cur=get("cur","d1"); if(ORDER.indexOf(cur)<0)cur="d1";
+
+  ORDER.forEach(function(day){
+    var v=dayViews[day], list=v.querySelector(".exlist"), ex=P[day];
     var loads=get("loads:"+day,{});
     var sess=get("sess:"+day,{date:null,done:{},start:null});
-    if(sess.date!==todayKey()){sess={date:todayKey(),done:{},start:null}}  // new day → fresh checklist, loads persist
+    if(sess.date!==todayKey()){sess={date:todayKey(),done:{},start:null}}
     function saveSess(){set("sess:"+day,sess)}
     ex.forEach(function(e,i){
-      var row=document.createElement("div"); row.className="ex"+(sess.done[i]?" done":"");
+      var row=document.createElement("div"); row.className="ex"+(sess.done[i]?" done":"")+(e[6]?" main":"");
       row.innerHTML='<input type="checkbox" id="'+day+'-c'+i+'" aria-label="feito">'+
-        '<div class="name">'+e[0]+(e[5]?'<small>'+e[5]+'</small>':'')+'</div>'+
-        '<div class="spec"><span><b>'+e[1]+'</b></span><span>tempo <b>'+e[2]+'</b></span><span>RIR <b>'+e[4]+'</b></span><button type="button" class="rest" data-s="'+e[3]+'">⏱ '+(e[3]>=120?Math.round(e[3]/60)+' min':e[3]+'s')+'</button></div>'+
-        '<div class="load"><label for="'+day+'-l'+i+'">kg</label><input id="'+day+'-l'+i+'" type="number" inputmode="decimal" step="0.5" placeholder="—"></div>';
+        '<div class="name">'+e[0]+'</div>'+
+        '<div class="meta"><b>'+e[1]+'</b><small>'+e[2]+' · RIR '+e[4]+'</small><button type="button" class="rest" data-s="'+e[3]+'">descanso '+restLbl(e[3])+'</button></div>'+
+        '<div class="load"><input id="'+day+'-l'+i+'" type="number" inputmode="decimal" step="0.5" placeholder="—" aria-label="carga em kg"><label for="'+day+'-l'+i+'">kg</label></div>'+
+        (e[5]?'<div class="tip">'+e[5]+'</div>':'');
       list.appendChild(row);
       var cb=row.querySelector("input[type=checkbox]"), ld=row.querySelector("input[type=number]");
       cb.checked=!!sess.done[i]; ld.value=loads[i]!=null?loads[i]:"";
@@ -346,11 +354,13 @@ footer{margin-top:36px;color:var(--muted);font-size:14px;max-width:66ch;font-sty
     v.querySelector(".finish").addEventListener("click",function(){
       var n=Object.keys(sess.done).filter(function(k){return sess.done[k]}).length;
       var h=get("hist:"+day,[]);
-      h.unshift({date:todayKey(),done:n,total:ex.length,min:sess.start?Math.round((Date.now()-sess.start)/60000):0,top:ex.map(function(_,i){return loads[i]}).filter(function(x){return x!=null}).length});
+      h.unshift({date:todayKey(),done:n,total:ex.length,min:sess.start?Math.round((Date.now()-sess.start)/60000):0});
       set("hist:"+day,h.slice(0,12));
       sess={date:todayKey(),done:{},start:null}; saveSess();
       list.querySelectorAll("input[type=checkbox]").forEach(function(b){b.checked=false;b.closest(".ex").classList.remove("done")});
       count(); el.textContent="00:00"; renderHist();
+      setCur(ORDER[(ORDER.indexOf(day)+1)%ORDER.length]); location.hash="#treino"; show();
+      window.scrollTo({top:0,behavior:"smooth"});
     });
     function renderHist(){
       var h=get("hist:"+day,[]), box=v.querySelector(".hist");
@@ -361,26 +371,34 @@ footer{margin-top:36px;color:var(--muted);font-size:14px;max-width:66ch;font-sty
     renderHist();
   });
 
-  /* ---------- routing / auto day ---------- */
+  var curLbl=document.getElementById("curLbl"), nextLbl=document.getElementById("nextLbl"), chooser=document.getElementById("chooser"), swapBtn=document.getElementById("swapBtn"), bar=document.getElementById("treinoBar");
+  function lastDate(day){var h=get("hist:"+day,[]);return h.length?h[0].date:null}
+  function setCur(d){cur=d; set("cur",d); renderCur()}
+  function renderCur(){
+    var v=dayViews[cur], nx=dayViews[ORDER[(ORDER.indexOf(cur)+1)%ORDER.length]];
+    curLbl.textContent=cur.slice(1)+" · "+v.getAttribute("data-title");
+    nextLbl.textContent="Depois: "+nx.getAttribute("data-title");
+    chooser.innerHTML=ORDER.map(function(d){var dv=dayViews[d];var ld=lastDate(d);
+      return '<button type="button" data-d="'+d+'" class="'+(d===cur?"cur":"")+'"><span>'+d.slice(1)+' · '+dv.getAttribute("data-title")+'</span><small>'+(ld?ld.slice(5).split("-").reverse().join("/"):"—")+'</small></button>'}).join("");
+  }
+  chooser.addEventListener("click",function(ev){var b=ev.target.closest("button[data-d]"); if(!b)return; setCur(b.getAttribute("data-d")); chooser.hidden=true; swapBtn.textContent="Trocar treino"; show()});
+  swapBtn.addEventListener("click",function(){chooser.hidden=!chooser.hidden; swapBtn.textContent=chooser.hidden?"Trocar treino":"Fechar"});
+  renderCur();
+
   var links=[].slice.call(document.querySelectorAll("nav.rail a"));
-  var dow=new Date().getDay(), autoId=DAYNAME[dow];
-  var auto=document.getElementById(autoId);
-  document.getElementById("todayLbl").innerHTML=DOW[dow]+' · <em>'+(auto&&auto.getAttribute("data-title")||"Cardio / descanso")+'</em>';
-  links.forEach(function(a){ if(a.getAttribute("data-dow")==String(dow)) a.classList.add("today-mark") });
   function show(){
-    var h=(location.hash||"").slice(1);
-    var el=document.getElementById(h);
-    if(!el||!el.classList.contains("view")){h=autoId}
-    views.forEach(function(v){v.hidden=v.id!==h});
+    var h=(location.hash||"#treino").slice(1);
+    var statics={intro:1,dieta:1,regras:1,descanso:1};
+    var onTreino=!statics[h]; if(onTreino)h="treino";
+    views.forEach(function(v){ v.hidden = onTreino ? v.getAttribute("data-day")!==cur : v.id!==h });
+    bar.hidden=!onTreino;
     links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+h)});
-    var on=document.querySelector("nav.rail a.on"); if(on&&on.scrollIntoView)on.scrollIntoView({block:"nearest",inline:"center"});
   }
   window.addEventListener("hashchange",show); show();
 
-  /* ---------- rest timer ---------- */
-  var clock=document.getElementById("clock"), bar=document.getElementById("bar");
+  var clock=document.getElementById("clock"), pbar=document.getElementById("bar");
   var total=get("timer:last",150), left=total, endAt=null, tick=null;
-  function draw(){clock.textContent=fmt(left); bar.style.width=(total?100*(1-left/total):0)+"%"}
+  function draw(){clock.textContent=fmt(left); pbar.style.width=(total?100*(1-left/total):0)+"%"}
   function beep(){
     try{var AC=window.AudioContext||window.webkitAudioContext; if(!AC)return; var ac=new AC();
       [0,0.25,0.5].forEach(function(t){var o=ac.createOscillator(),g=ac.createGain();o.type="square";o.frequency.value=880;g.gain.value=.15;o.connect(g);g.connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.18)})}catch(e){}
@@ -388,14 +406,12 @@ footer{margin-top:36px;color:var(--muted);font-size:14px;max-width:66ch;font-sty
   }
   function stop(){if(tick){clearInterval(tick);tick=null} endAt=null; document.getElementById("startBtn").textContent="Iniciar"}
   function run(){
-    if(endAt){ // pause
-      left=Math.max(0,(endAt-Date.now())/1000); stop(); draw(); return}
+    if(endAt){left=Math.max(0,(endAt-Date.now())/1000); stop(); draw(); return}
     if(left<=0)left=total;
     endAt=Date.now()+left*1000; document.getElementById("startBtn").textContent="Pausar"; clock.classList.remove("alarm");
     tick=setInterval(function(){left=(endAt-Date.now())/1000; if(left<=0){left=0;draw();stop();clock.classList.add("alarm");beep();return} draw()},200);
   }
-  function startTimer(s){stop(); total=s; left=s; set("timer:last",s); clock.classList.remove("alarm"); draw(); run(); }
-  window.startTimer=startTimer;
+  function startTimer(s){stop(); total=s; left=s; set("timer:last",s); clock.classList.remove("alarm"); draw(); run()}
   document.getElementById("startBtn").addEventListener("click",run);
   document.getElementById("resetBtn").addEventListener("click",function(){stop(); left=total; clock.classList.remove("alarm"); draw()});
   document.getElementById("presets").addEventListener("click",function(ev){var b=ev.target.closest("button[data-s]"); if(b)startTimer(+b.getAttribute("data-s"))});
@@ -404,10 +420,9 @@ footer{margin-top:36px;color:var(--muted);font-size:14px;max-width:66ch;font-sty
   document.getElementById("wipe").addEventListener("click",function(){
     if(this.dataset.arm!=="1"){this.dataset.arm="1";this.textContent="Confirmar: apagar tudo";return}
     try{Object.keys(localStorage).filter(function(k){return k.indexOf("mw6:")===0}).forEach(function(k){localStorage.removeItem(k)})}catch(e){}
-    location.reload();
+    location.hash=""; location.reload();
   });
 })();
 </script>
-
 </body>
 </html>
