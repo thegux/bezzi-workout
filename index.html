@@ -20,7 +20,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-
   background-image:
     repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,255,255,.012) 3px 4px)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
-.wrap{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 150px}
+.wrap{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 260px}
 
 header.hero{padding-block:28px 14px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px}
 .brand{font-family:var(--display);font-size:clamp(56px,13vw,112px);line-height:.85;text-transform:uppercase;letter-spacing:.01em;margin:0;
@@ -117,7 +117,7 @@ footer{margin-top:36px;color:var(--muted);font-size:14px;max-width:66ch;font-sty
 <body>
 <div class="wrap">
 <header class="hero">
-  <h1 class="brand"><small>fase 5 · acumulação</small>bezzi<br>Workout</h1>
+  <h1 class="brand"><small>fase 6 · reconstrução</small>bezzi<br>Workout</h1>
   <div class="today"><div class="lbl">Hoje</div><div class="val" id="todayLbl">—</div></div>
 </header>
 <div class="stripe"></div>
@@ -126,90 +126,122 @@ footer{margin-top:36px;color:var(--muted);font-size:14px;max-width:66ch;font-sty
   <a href="#dia-1" data-dow="1">Seg<small>Peito · Tríceps</small></a>
   <a href="#dia-2" data-dow="2">Ter<small>Costas largura</small></a>
   <a href="#dia-3" data-dow="3">Qua<small>Pernas A</small></a>
-  <a href="#dia-4" data-dow="4">Qui<small>Ombros</small></a>
+  <a href="#dia-4" data-dow="4">Qui<small>Ombros · Braços</small></a>
   <a href="#dia-5" data-dow="5">Sex<small>Pernas B</small></a>
   <a href="#dia-6" data-dow="6">Sáb<small>Costas espessura</small></a>
-  <a href="#cardio" data-dow="0">Dom<small>Cardio · descanso</small></a>
+  <a href="#cardio" data-dow="0">Dom<small>Descanso</small></a>
   <a href="#intro">Bloco<small>visão geral</small></a>
+  <a href="#dieta">Dieta<small>superávit</small></a>
   <a href="#regras">Regras<small>hérnia · voz</small></a>
 </nav>
 
 <section class="view" id="intro" hidden>
   <h2>O <span>bloco</span></h2>
-  <p class="focus">Fase 4 foi intensificação. Fase 5 é volume com exercícios novos. 8 semanas.</p>
+  <p class="focus">Fase 6 é reconstrução: menos séries, mais carga, mais descanso, e comida. 8 semanas.</p>
   <div class="prose">
-    <p>Semana 1 é adaptação (RIR 3 em tudo, ~85% das cargas, sem técnica de intensidade). Semanas 2–7 são o trabalho, com volume subindo devagar. Semana 8 é deload obrigatório.</p>
-    <p>Pelo shape atual, tronco e ombros já estão à frente de pernas e braços. Este bloco tem dois dias de perna (quad / posterior) e braço espalhado em três dias, com peito reduzido para 1,5× por semana. Deltoide lateral continua 3× por semana, costas continua dividido em largura e espessura. Shrugs continuam fora.</p>
-    <p>O app reconhece o dia da semana e abre o treino certo. Marque os exercícios, anote a carga (ela fica salva para a próxima semana), e use o timer de descanso embaixo. Tudo fica só no seu navegador.</p>
+    <p>A Fase 5 terminou com perda de peso. Com pouca gordura e peso em queda, parte do que saiu foi músculo. O próximo bloco existe para recuperar isso: o volume cai cerca de 30% em relação à Fase 5, cada dia tem um lift principal a 6–8 reps com descanso longo, e o resto é o mínimo para manter o que já funciona (lateral 3× por semana, costas em largura e espessura, dois dias de perna).</p>
+    <p>Treino de volume alto em déficit só queima mais. Então a regra deste bloco é simples: a sessão mais curta e a dieta mais pesada. Se o peso não subir, o treino não vai resolver.</p>
+    <p>Semana 1: RIR 2–3 em tudo, reaprendendo as cargas. Semanas 2–7: progressão dupla (sobe carga quando fechar o topo da faixa em todas as séries). Semana 8: deload. Cardio HIIT sai do bloco; caminhada leve no domingo se quiser.</p>
+    <p>O app reconhece o dia da semana e abre o treino certo. As cargas da Fase 5 foram zeradas porque as faixas mudaram; anota as novas na semana 1.</p>
   </div>
-  <div class="note ok"><b>Ideia</b><span>A Fase 4 te deixou mais forte. A Fase 5 usa essa força para encher o que ficou para trás, perna e braço, enquanto o V só mantém.</span></div>
-  <div class="note danger"><b>Hérnia</b><span>Zero Valsalva em qualquer lift. Expira no esforço, core ligado e suave. Se uma carga só sobe prendendo o ar, ela é alta demais. Pressão ou abaulamento no umbigo: para na hora.</span></div>
+  <div class="note ok"><b>Ideia</b><span>Menos é mais quando o corpo está recuperando: 5–6 exercícios por dia, um deles pesado, e sai da academia em 50 minutos com fome.</span></div>
+  <div class="note danger"><b>Hérnia</b><span>Carga mais alta pede mais atenção, não menos. Zero Valsalva. Se uma carga só sobe prendendo o ar, ela é alta demais. Pressão ou abaulamento no umbigo: para na hora.</span></div>
 </section>
 
 <section class="view" id="dia-1" hidden data-day="d1" data-title="Peito + Tríceps">
-  <div class="dayhead"><div><h2>Dia 1 · <span>Peito + Tríceps</span></h2><p class="focus">+ frequência leve de deltoide lateral</p></div>
+  <div class="dayhead"><div><h2>Dia 1 · <span>Peito + Tríceps</span></h2><p class="focus">Inclinado pesado lidera. 6 exercícios, acabou.</p></div>
   <div class="session"><span class="pill">Feitos <b class="cnt">0/0</b></span><span class="pill">Sessão <b class="elapsed">00:00</b></span><button class="ghost finish">Fechar sessão</button></div></div>
   <div class="exlist"></div>
-  <div class="note ok"><b>Por quê</b><span>Inclinado com halteres volta a liderar: agora o alongamento importa mais que a carga. Chest press entra no lugar do mergulho com peso, único movimento do Phase 4 exigindo bracing forte.</span></div>
-  <div class="note warn"><b>Técnica</b><span>Peck deck com parciais: quando as reps completas acabarem, continue só a metade alongada até não conseguir. Ombros para baixo, pescoço solto.</span></div>
+  <div class="note ok"><b>Por quê</b><span>Supino inclinado a 6–8 com 2,5 min de descanso é onde o peito vai ganhar massa neste bloco. O resto é manutenção.</span></div>
+<div class="note warn"><b>Técnica</b><span>Nos 6–8, o tempo ainda vale: 3s descendo, 1s de pausa. Pesado não é rápido.</span></div>
   <div class="hist"></div>
 </section>
 
 <section class="view" id="dia-2" hidden data-day="d2" data-title="Costas largura + Bíceps">
-  <div class="dayhead"><div><h2>Dia 2 · <span>Costas largura + Bíceps</span></h2><p class="focus">Só puxadas verticais e isolamento de dorsal. Dia de V.</p></div>
+  <div class="dayhead"><div><h2>Dia 2 · <span>Costas largura + Bíceps</span></h2><p class="focus">Puxada aberta pesada lidera. Bíceps a 8–10.</p></div>
   <div class="session"><span class="pill">Feitos <b class="cnt">0/0</b></span><span class="pill">Sessão <b class="elapsed">00:00</b></span><button class="ghost finish">Fechar sessão</button></div></div>
   <div class="exlist"></div>
-  <div class="note danger"><b>Hérnia</b><span>Barra fixa com anilha pendurada no cinto comprime a parede abdominal. Use puxada pesada na máquina ou colete de carga.</span></div>
+  <div class="note danger"><b>Hérnia</b><span>Nada de barra fixa com anilha no cinto. Puxada pesada na máquina ou colete de carga.</span></div>
   <div class="hist"></div>
 </section>
 
 <section class="view" id="dia-3" hidden data-day="d3" data-title="Pernas A + Core">
-  <div class="dayhead"><div><h2>Dia 3 · <span>Pernas A (quad) + Core</span></h2><p class="focus">Hack lidera. Unilateral entra para tirar diferença entre as pernas.</p></div>
+  <div class="dayhead"><div><h2>Dia 3 · <span>Pernas A (quad) + Core</span></h2><p class="focus">Hack a 6–8 com 3 min de descanso. Só 5 exercícios.</p></div>
   <div class="session"><span class="pill">Feitos <b class="cnt">0/0</b></span><span class="pill">Sessão <b class="elapsed">00:00</b></span><button class="ghost finish">Fechar sessão</button></div></div>
   <div class="exlist"></div>
-  <div class="note danger"><b>Hérnia</b><span>Leg press: pare a descida antes de o quadril enrolar e a lombar sair do encosto. Expira na subida, nunca prende o ar embaixo.</span></div>
+  <div class="note ok"><b>Por quê</b><span>Perna foi o que mais sentiu a perda de peso. Hack pesado com descanso longo é o estímulo mais eficiente que existe para quad sem carga na coluna.</span></div>
+<div class="note danger"><b>Hérnia</b><span>Leg press e hack: pare a descida antes de o quadril enrolar. Expira na subida. Core suave, nunca travado.</span></div>
   <div class="hist"></div>
 </section>
 
-<section class="view" id="dia-4" hidden data-day="d4" data-title="Ombros">
-  <div class="dayhead"><div><h2>Dia 4 · <span>Ombros</span></h2><p class="focus">Lateral primeiro, press depois. Ainda o centro do programa.</p></div>
+<section class="view" id="dia-4" hidden data-day="d4" data-title="Ombros + Braços">
+  <div class="dayhead"><div><h2>Dia 4 · <span>Ombros + Braços</span></h2><p class="focus">Lateral primeiro, press pesado depois, braços no fim.</p></div>
   <div class="session"><span class="pill">Feitos <b class="cnt">0/0</b></span><span class="pill">Sessão <b class="elapsed">00:00</b></span><button class="ghost finish">Fechar sessão</button></div></div>
   <div class="exlist"></div>
-  <div class="note ok"><b>Por quê</b><span>Lateral-first foi a melhor mudança da Fase 4 e fica. Shrugs continuam fora: trapézio alto encolhe o V e carrega o pescoço que você protege como cantor.</span></div>
-  <div class="note warn"><b>Myo-reps</b><span>Leva até parar, 15s, 3–5 reps, 15s, repete até não fechar 3 limpas. Halteres leves, ombros para baixo.</span></div>
+  <div class="note ok"><b>Por quê</b><span>Lateral-first continua. O desenvolvimento a 6–8 é o lift principal. Braços entram aqui com mais carga que na Fase 5 porque o volume total caiu.</span></div>
+<div class="note warn"><b>Myo-reps</b><span>Só 2 séries agora. Leva até parar, 15s, 3–5 reps, repete até não fechar 3. Shrugs continuam fora.</span></div>
   <div class="hist"></div>
 </section>
 
-<section class="view" id="dia-5" hidden data-day="d5" data-title="Pernas B + Bíceps">
-  <div class="dayhead"><div><h2>Dia 5 · <span>Pernas B (posterior) + Bíceps</span></h2><p class="focus">Dia novo. Substitui o antigo "Braços + Peito superior".</p></div>
+<section class="view" id="dia-5" hidden data-day="d5" data-title="Pernas B + Core">
+  <div class="dayhead"><div><h2>Dia 5 · <span>Pernas B (posterior) + Core</span></h2><p class="focus">Hip thrust pesado a 8–10. Romeno continua leve.</p></div>
   <div class="session"><span class="pill">Feitos <b class="cnt">0/0</b></span><span class="pill">Sessão <b class="elapsed">00:00</b></span><button class="ghost finish">Fechar sessão</button></div></div>
   <div class="exlist"></div>
-  <div class="note danger"><b>Hérnia</b><span>Romeno com halteres, nunca barra. Lombar neutra, desce só até onde o quadril para de ir para trás, expira subindo. Qualquer puxada perto do umbigo encerra o exercício no dia.</span></div>
+  <div class="note danger"><b>Hérnia</b><span>Romeno com halteres, RIR 2 fixo, lombar neutra, expira subindo. Hip thrust: pad no quadril, não no abdômen; expira no topo.</span></div>
   <div class="hist"></div>
 </section>
 
 <section class="view" id="dia-6" hidden data-day="d6" data-title="Costas espessura">
-  <div class="dayhead"><div><h2>Dia 6 · <span>Costas espessura + Posterior de ombro</span></h2><p class="focus">Toda remada com apoio de peito. O tronco nunca sustenta a carga sozinho.</p></div>
+  <div class="dayhead"><div><h2>Dia 6 · <span>Costas espessura + Posterior de ombro</span></h2><p class="focus">Remada apoiada a 6–8 lidera. Tudo com apoio de peito.</p></div>
   <div class="session"><span class="pill">Feitos <b class="cnt">0/0</b></span><span class="pill">Sessão <b class="elapsed">00:00</b></span><button class="ghost finish">Fechar sessão</button></div></div>
   <div class="exlist"></div>
-  <div class="note ok"><b>Por quê</b><span>Largura no Dia 2, espessura aqui: lats duas vezes por semana, de dois ângulos. Zero remada curvada livre.</span></div>
+  <div class="note ok"><b>Por quê</b><span>Largura na terça, espessura no sábado. Zero remada curvada livre.</span></div>
   <div class="hist"></div>
 </section>
 
 <section class="view" id="cardio" hidden>
-  <h2>Domingo · <span>Cardio ou descanso</span></h2>
-  <p class="focus">Com 6 dias de musculação, o cardio HIIT entra no domingo ou vira caminhada leve. Escolha pela recuperação.</p>
+  <h2>Domingo · <span>Descanso</span></h2>
+  <p class="focus">Neste bloco o cardio HIIT sai. Recuperação e comida são o treino do domingo.</p>
   <div class="rules">
-    <div class="rule"><h3>Opção A · Bike HIIT</h3><ul><li>30s sprint total, resistência 10–12, RPM 100+</li><li>90s pedalada leve</li><li>8–10 rounds, 20 min</li></ul></div>
-    <div class="rule"><h3>Opção B · Remo</h3><ul><li>500m forte, esforço máximo</li><li>1 min de descanso completo</li><li>6–8 rounds, ~25 min</li></ul></div>
-    <div class="rule"><h3>Opção C · Descanso</h3><ul><li>Nada de treino, nada de cardio.</li><li>Caminhada leve de 20 min se bater inquietação.</li><li>Recuperação é quando cresce.</li></ul></div>
+    <div class="rule"><h3>O que fazer</h3><ul><li>Nada de treino. Caminhada leve de 20–30 min se quiser.</li><li>Prepara a comida da semana (marmita, shake pronto no congelador).</li><li>Pesagem é na segunda em jejum, não hoje.</li></ul></div>
+    <div class="rule"><h3>O que não fazer</h3><ul><li>HIIT de bike ou remo. Volta na próxima fase, se o peso estiver subindo.</li><li>Compensar com cardio por ter comido muito. Comer muito é o objetivo.</li></ul></div>
   </div>
-  <div class="note ok"><b>Fecha</b><span>10 min de alongamento: quad, posterior, peito, dorsal, ombro.</span></div>
+</section>
+
+<section class="view" id="dieta" hidden>
+  <h2>Dieta · <span>Superávit</span></h2>
+  <p class="focus">Você perdeu peso comendo "4.000 kcal". Então 4.000 não aconteceu. Este bloco mede, não estima.</p>
+  <div class="rules">
+    <div class="rule hot"><h3>Ponto de partida</h3><ul>
+      <li><b>Calorias:</b> peso atual × 44 kcal. Exemplo: 75 kg → 3.300 kcal/dia. Esse é o chão, não o teto.</li>
+      <li><b>Proteína:</b> 2 g por kg (75 kg → 150 g). Mais que isso não ajuda e rouba espaço de carbo.</li>
+      <li><b>Carboidrato:</b> o resto. Carbo é o que faz a carga subir e o peso subir. Arroz, batata, pão, aveia, fruta, suco.</li>
+      <li><b>Gordura:</b> 0,8–1 g/kg. Não precisa contar se cobrir o resto.</li>
+    </ul></div>
+    <div class="rule"><h3>Ajuste semanal</h3><ul>
+      <li>Pesa toda segunda em jejum. Anota.</li>
+      <li>Alvo: <b>+0,3 a +0,5 kg por semana</b>. Mais que isso vira gordura, menos é pouco.</li>
+      <li>Duas segundas sem subir → +250 kcal/dia. Subiu mais de 0,7 kg → −150.</li>
+      <li>Não decide por um dia. Decide pela média da semana.</li>
+    </ul></div>
+    <div class="rule"><h3>Como conseguir comer</h3><ul>
+      <li><b>Shake de 1.000 kcal</b> (bebe, não mastiga): 500 ml leite integral, 80 g aveia, 2 scoops whey, 2 colheres de pasta de amendoim, 1 banana, mel. Bate e pronto. Um por dia resolve metade do problema.</li>
+      <li>Caloria líquida ajuda: suco de uva integral, leite, açaí.</li>
+      <li>4 refeições fixas em horário fixo. Fome não é o gatilho, relógio é.</li>
+      <li>Pós-treino em até 1 h: carbo + proteína, sempre.</li>
+      <li>Dia de show ou gravação: o shake vai junto.</li>
+    </ul></div>
+    <div class="rule"><h3>O que não fazer</h3><ul>
+      <li>Pular refeição porque o abdômen está bonito. O abdômen está bonito porque o peso caiu; é isso que está sendo corrigido.</li>
+      <li>Cardio para compensar.</li>
+      <li>Cortar carbo à noite. À noite é quando dá para comer mais.</li>
+    </ul></div>
+  </div>
 </section>
 
 <section class="view" id="regras" hidden>
   <h2><span>Regras</span></h2>
-  <p class="focus">Hérnia, voz, tempo, progressão, nutrição.</p>
+  <p class="focus">Hérnia, voz, tempo, progressão.</p>
   <div class="rules">
     <div class="rule hot"><h3>Hérnia umbilical</h3><ul>
       <li>Nunca segure o ar e force (Valsalva). Expira no esforço.</li>
@@ -217,55 +249,50 @@ footer{margin-top:36px;color:var(--muted);font-size:14px;max-width:66ch;font-sty
       <li>Sem carga axial livre pesada: zero terra, agachamento livre pesado, remada curvada livre, mergulho com cinto, barra fixa com anilha.</li>
       <li>Core só anti-extensão e anti-rotação. Nada de abdominal com carga, sit-up ou elevação de pernas pendurado.</li>
       <li>Pressão ou abaulamento perto do umbigo: para na hora, encerra o exercício no dia, reduz a carga na próxima.</li>
-      <li>Se só sobe com apneia, é carga demais. Vale dobrado no leg press e no romeno.</li>
+      <li>Nos 6–8 reps deste bloco, se só sobe com apneia, é carga demais. Troca por 8–10 mais leve.</li>
     </ul></div>
     <div class="rule"><h3>Singer-safe</h3><ul>
       <li>Sem shrug / trapézio pesado.</li>
-      <li>Sem rep moída que trava mandíbula ou pescoço. Garganta solta o tempo todo.</li>
+      <li>Sem rep moída que trava mandíbula ou pescoço. Garganta solta.</li>
       <li>Dia de show ou gravação: perna ou braço, não ombro nem costas.</li>
     </ul></div>
     <div class="rule"><h3>Tempo e RIR</h3><ul>
-      <li>3-1-1 = 3s descendo, 1s pausa, 1s subindo.</li>
-      <li>Nunca acelere a excêntrica.</li>
+      <li>3-1-1 = 3s descendo, 1s pausa, 1s subindo. Vale também nos 6–8.</li>
       <li>RIR = reps na reserva. 0 é falha técnica, não forma quebrada.</li>
+      <li>Descanso longo nos lifts principais é obrigatório. O timer está aí para isso.</li>
     </ul></div>
     <div class="rule"><h3>Progressão</h3><ul>
-      <li>Sem 2–4: sobe carga quando fechar o topo da faixa em todas as séries.</li>
-      <li>Sem 5–7: +1 série nos isoladores (RIR 0–1), não nos compostos.</li>
+      <li>Sem 1: RIR 2–3, reaprende as cargas, anota tudo.</li>
+      <li>Sem 2–7: progressão dupla. Fechou o topo da faixa em todas as séries → sobe carga (2,5 kg halteres, 5 kg máquina).</li>
       <li>Sem 8: deload. Metade das séries, ~80% das cargas.</li>
-      <li>Compostos: persegue carga. Isoladores e lateral: persegue reps e qualidade.</li>
-    </ul></div>
-    <div class="rule"><h3>Nutrição</h3><ul>
-      <li>Lean bulk: ~4.000 kcal, 200g+ proteína. Não corte carbo nos dias 3 e 5.</li>
-      <li>Pesagem toda segunda em jejum. Alvo +0,2 a +0,4 kg/semana.</li>
-      <li>Cintura andando mais rápido que ombro e perna: tira 150 kcal antes de qualquer outra coisa.</li>
+      <li>Lift principal estagnou 2 semanas: come mais antes de mexer no treino.</li>
     </ul></div>
   </div>
-  <h3>O que mudou vs. Fase 4</h3>
+  <h3>O que mudou vs. Fase 5</h3>
   <div class="tablewrap"><table>
     <thead><tr><th>Área</th><th>Mudança</th><th>Por quê</th></tr></thead>
     <tbody>
-      <tr><td class="k">Estrutura</td><td>"Braços + Peito superior" vira "Pernas B + Bíceps"</td><td>Pernas e braços atrás do tronco</td></tr>
-      <tr><td class="k">Reps</td><td>Compostos 8–12, isoladores 12–20</td><td>Intensificação → acumulação</td></tr>
-      <tr><td class="k">Pernas</td><td>Dois dias, unilateral entra</td><td>Dobrar frequência no que ficou atrás</td></tr>
-      <tr><td class="k">Braços</td><td>Bíceps e tríceps em 3 dias cada</td><td>Mais frequência, menos séries por sessão</td></tr>
-      <tr><td class="k">Peito</td><td>Mergulho com peso e barra pesada saem</td><td>Menos bracing, mais alongamento</td></tr>
-      <tr><td class="k">Hérnia</td><td>Mergulho com cinto e pull-up com anilha removidos</td><td>Únicos pontos do Phase 4 carregando a parede abdominal</td></tr>
-      <tr><td class="k">Deload</td><td>Semana 8 (era semana 1)</td><td>Você entra fresco do deload da Fase 4</td></tr>
+      <tr><td class="k">Volume</td><td>~30% menos séries; 5–6 exercícios por dia</td><td>Recuperar massa em superávit, não acumular fadiga</td></tr>
+      <tr><td class="k">Carga</td><td>Um lift principal por dia a 6–8 com 2,5–3 min de descanso</td><td>Estímulo de força é o que mais sinaliza reconstrução</td></tr>
+      <tr><td class="k">Pernas</td><td>Dois dias mantidos, menos acessórios, hack e hip thrust pesados</td><td>Perna foi o que mais perdeu</td></tr>
+      <tr><td class="k">Braços</td><td>Vão para o dia de ombro com mais carga</td><td>Menos séries espalhadas, mais intensidade por sessão</td></tr>
+      <tr><td class="k">Cardio</td><td>HIIT removido</td><td>Cada caloria gasta é uma a menos para reconstruir</td></tr>
+      <tr><td class="k">Dieta</td><td>Aba própria, calorias por kg, ajuste semanal pela balança</td><td>A estimativa de 4.000 não se sustentou; agora é medido</td></tr>
+      <tr><td class="k">Hérnia</td><td>Regras iguais; 6–8 só sem apneia</td><td>Carga maior exige mais disciplina de respiração</td></tr>
     </tbody></table></div>
   <h3>Dados</h3>
   <p class="prose">Tudo (checks, cargas, histórico de sessões) fica salvo só neste navegador. <button class="ghost" id="wipe" type="button">Apagar tudo</button></p>
 </section>
 
-<footer>A Fase 4 te deixou mais forte na largura. A Fase 5 não discute o V: ele está lá. O trabalho agora é embaixo e nos braços, para o conjunto fechar.</footer>
+<footer>A Fase 5 provou que o treino não é o problema. A Fase 6 é treinar menos, comer mais e deixar a balança subir. O shape que você quer está do outro lado de 5 kg.</footer>
 </div>
 
 <div class="dock" id="dock">
   <div class="bar" id="bar"></div>
   <div class="in">
-    <div><div class="lbl">Descanso</div><div class="clock" id="clock">01:30</div></div>
+    <div><div class="lbl">Descanso</div><div class="clock" id="clock">02:30</div></div>
     <div class="presets" id="presets">
-      <button type="button" data-s="45">45s</button><button type="button" data-s="60">60s</button><button type="button" data-s="75">75s</button><button type="button" data-s="90">90s</button><button type="button" data-s="120">2 min</button>
+      <button type="button" data-s="45">45s</button><button type="button" data-s="60">60s</button><button type="button" data-s="90">90s</button><button type="button" data-s="120">2 min</button><button type="button" data-s="150">2:30</button><button type="button" data-s="180">3 min</button>
     </div>
     <div class="ctl"><button type="button" class="go" id="startBtn">Iniciar</button><button type="button" id="resetBtn">Zerar</button></div>
   </div>
@@ -275,18 +302,18 @@ footer{margin-top:36px;color:var(--muted);font-size:14px;max-width:66ch;font-sty
 (function(){
   /* ---------- program data ---------- */
   var P={
-    d1:[["Supino inclinado halteres","4 × 8–10","3-1-1",120,"1–2"],["Chest press máquina (plano)","3 × 10–12","3-0-1",90,"1"],["Crossover baixo → alto","3 × 12–15","2-1-2",60,"0–1"],["Peck deck","3 × 12–15","2-1-2",60,"0","parciais alongadas na última"],["Tríceps corda overhead (cabo)","4 × 10–12","3-0-1",60,"1"],["Pushdown barra reta","3 × 12–15","2-0-1",45,"0–1"],["Elevação lateral cabo","2 × 20–25","2-0-1",45,"1","leve, frequência"]],
-    d2:[["Puxada aberta pronada","4 × 8–10","3-1-1",120,"1–2","ou barra fixa assistida"],["Puxada unilateral cabo (neutra)","3 × 10–12 cada","3-1-1",75,"1"],["Pullover máquina ou corda","4 × 12–15","2-1-2",60,"0–1"],["Lat pull-in unilateral","3 × 12–15 cada","2-1-2",60,"0","cabo alto, braço quase reto"],["Rosca inclinada halteres","4 × 10–12","3-0-1",60,"1"],["Rosca Scott unilateral","3 × 10–12 cada","3-0-1",60,"0–1"],["Dead bug","3 × 10 cada","controlado",45,"—","expira lento"]],
-    d3:[["Hack squat","4 × 10–12","3-1-1",120,"1–2","pausa de 1s embaixo"],["Leg press unilateral (pé médio)","3 × 12–15 cada","2-1-1",90,"1"],["Cadeira extensora","4 × 12–15","2-1-2",60,"0","parciais alongadas na última"],["Afundo no Smith ou búlgaro leve","3 × 10–12 cada","2-0-1",75,"1"],["Panturrilha em pé","4 × 10–12","2-1-2",60,"0–1"],["Panturrilha sentado","3 × 15–20","2-1-2",45,"0"],["Pallof press meio-ajoelhado","3 × 10 cada","2-1-2",45,"—"],["Prancha lateral com alcance","3 × 30–45s cada","hold",45,"—"]],
-    d4:[["Elevação lateral cabo unilateral","4 × 12–15 cada","2-1-1",60,"0–1","PRIMEIRO, fresco"],["Desenvolvimento máquina ou halteres","4 × 8–10","3-0-1",120,"1–2","sentado, com encosto"],["Elevação lateral halteres + myo-reps","3 × 10–12","2-0-1",75,"0"],["Elevação lateral máquina","3 × 12–15","2-1-2",60,"0–1"],["Peck deck inverso","4 × 15–20","2-1-2",45,"0–1"],["Face pull","3 × 15–20","2-1-1",45,"1"],["Tríceps overhead halter unilateral","3 × 12–15 cada","3-0-1",45,"1","leve, frequência de braço"]],
-    d5:[["Mesa flexora (deitado)","4 × 10–12","3-1-1",90,"1"],["Stiff romeno halteres","3 × 10–12","3-1-1",120,"2","leve/moderado, RIR 2 fixo"],["Hip thrust máquina ou Smith","3 × 10–12","2-1-2",90,"1","1s de contração no topo; sem máquina: extensão 45° estilo glúteo"],["Cadeira flexora sentada","3 × 12–15","2-1-2",60,"0","parciais na última"],["Cadeira abdutora","3 × 15–20","2-1-2",45,"0–1"],["Rosca martelo corda (cabo)","3 × 10–12","3-0-1",60,"1"],["Rosca bayesian cabo","3 × 12–15 cada","3-0-1",45,"0–1"],["Elevação lateral halteres","3 × 15–20","2-0-1",45,"1","moderada, frequência"]],
-    d6:[["Remada apoiada no peito","4 × 8–10","3-0-1",120,"1–2","máquina ou T-bar com apoio"],["Remada unilateral halter","3 × 10–12 cada","3-0-1",75,"1","peito apoiado no banco"],["Remada baixa cabo (neutra, fechada)","3 × 12–15","2-1-2",60,"0–1"],["Pullover corda no cabo","3 × 12–15","2-1-2",60,"0–1"],["Crucifixo inverso inclinado (prono)","4 × 15–20","2-1-2",45,"0–1"],["Face pull","3 × 20","2-1-1",45,"1"],["Prancha com toque no ombro","3 × 10 cada","controlado",45,"—"],["Anti-rotação cabo meio-ajoelhado","3 × 20–30s cada","hold",45,"—"]]
+    d1:[["Supino inclinado halteres","4 × 6–8","3-1-1",150,"1–2","o lift principal do dia: persegue carga"],["Chest press máquina (plano)","3 × 8–10","3-0-1",120,"1"],["Crossover baixo → alto","2 × 12–15","2-1-2",60,"0–1"],["Tríceps corda overhead (cabo)","3 × 10–12","3-0-1",75,"1"],["Pushdown barra reta","2 × 12–15","2-0-1",60,"0–1"],["Elevação lateral cabo","2 × 15–20","2-0-1",45,"1","leve, frequência"]],
+    d2:[["Puxada aberta pronada","4 × 6–8","3-1-1",150,"1–2","ou puxada pesada na máquina"],["Puxada unilateral cabo (neutra)","3 × 8–10 cada","3-1-1",90,"1"],["Pullover máquina ou corda","3 × 12–15","2-1-2",60,"0–1"],["Rosca inclinada halteres","3 × 8–10","3-0-1",75,"1"],["Rosca martelo corda (cabo)","2 × 10–12","3-0-1",60,"0–1"],["Dead bug","3 × 10 cada","controlado",45,"—","expira lento"]],
+    d3:[["Hack squat","4 × 6–8","3-1-1",180,"1–2","pausa de 1s embaixo; lift principal"],["Leg press (pé médio, bilateral)","3 × 10–12","2-1-1",120,"1"],["Cadeira extensora","3 × 12–15","2-1-2",60,"0–1","parciais alongadas na última"],["Panturrilha em pé","4 × 8–12","2-1-2",60,"0–1"],["Pallof press meio-ajoelhado","3 × 10 cada","2-1-2",45,"—"]],
+    d4:[["Elevação lateral cabo unilateral","4 × 12–15 cada","2-1-1",60,"0–1","PRIMEIRO, fresco"],["Desenvolvimento máquina ou halteres","4 × 6–8","3-0-1",150,"1–2","sentado, com encosto; lift principal"],["Elevação lateral halteres + myo-reps","2 × 10–12","2-0-1",75,"0"],["Peck deck inverso","3 × 15","2-1-2",45,"0–1"],["Rosca Scott unilateral","3 × 10–12 cada","3-0-1",60,"0–1"],["Tríceps overhead halter unilateral","3 × 10–12 cada","3-0-1",60,"1"]],
+    d5:[["Mesa flexora (deitado)","4 × 8–10","3-1-1",90,"1"],["Hip thrust máquina ou Smith","4 × 8–10","2-1-2",120,"1","1s de contração no topo; lift principal"],["Stiff romeno halteres","3 × 10–12","3-1-1",120,"2","leve/moderado, RIR 2 fixo"],["Cadeira abdutora","2 × 15","2-1-2",45,"0–1"],["Panturrilha sentado","3 × 12–15","2-1-2",45,"0"],["Prancha lateral com alcance","3 × 30–45s cada","hold",45,"—"]],
+    d6:[["Remada apoiada no peito","4 × 6–8","3-0-1",150,"1–2","máquina ou T-bar com apoio; lift principal"],["Remada unilateral halter","3 × 8–10 cada","3-0-1",90,"1","peito apoiado no banco"],["Remada baixa cabo (neutra, fechada)","3 × 10–12","2-1-2",75,"0–1"],["Crucifixo inverso inclinado (prono)","3 × 15–20","2-1-2",45,"0–1"],["Face pull","2 × 20","2-1-1",45,"1"],["Anti-rotação cabo meio-ajoelhado","3 × 20–30s cada","hold",45,"—"]]
   };
   var DOW=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"], DAYNAME={1:"dia-1",2:"dia-2",3:"dia-3",4:"dia-4",5:"dia-5",6:"dia-6",0:"cardio"};
 
   /* ---------- storage ---------- */
-  function get(k,d){try{var v=localStorage.getItem("mw5:"+k);return v?JSON.parse(v):d}catch(e){return d}}
-  function set(k,v){try{localStorage.setItem("mw5:"+k,JSON.stringify(v))}catch(e){}}
+  function get(k,d){try{var v=localStorage.getItem("mw6:"+k);return v?JSON.parse(v):d}catch(e){return d}}
+  function set(k,v){try{localStorage.setItem("mw6:"+k,JSON.stringify(v))}catch(e){}}
   function todayKey(){var d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
   function fmt(s){s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")}
 
@@ -352,7 +379,7 @@ footer{margin-top:36px;color:var(--muted);font-size:14px;max-width:66ch;font-sty
 
   /* ---------- rest timer ---------- */
   var clock=document.getElementById("clock"), bar=document.getElementById("bar");
-  var total=get("timer:last",90), left=total, endAt=null, tick=null;
+  var total=get("timer:last",150), left=total, endAt=null, tick=null;
   function draw(){clock.textContent=fmt(left); bar.style.width=(total?100*(1-left/total):0)+"%"}
   function beep(){
     try{var AC=window.AudioContext||window.webkitAudioContext; if(!AC)return; var ac=new AC();
@@ -376,7 +403,7 @@ footer{margin-top:36px;color:var(--muted);font-size:14px;max-width:66ch;font-sty
 
   document.getElementById("wipe").addEventListener("click",function(){
     if(this.dataset.arm!=="1"){this.dataset.arm="1";this.textContent="Confirmar: apagar tudo";return}
-    try{Object.keys(localStorage).filter(function(k){return k.indexOf("mw5:")===0}).forEach(function(k){localStorage.removeItem(k)})}catch(e){}
+    try{Object.keys(localStorage).filter(function(k){return k.indexOf("mw6:")===0}).forEach(function(k){localStorage.removeItem(k)})}catch(e){}
     location.reload();
   });
 })();
